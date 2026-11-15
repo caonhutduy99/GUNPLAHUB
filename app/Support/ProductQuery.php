@@ -89,6 +89,20 @@ class ProductQuery
             $query->whereIn('brand_id', $brandIds);
         }
 
+        // Cấp độ (EG/HG/RG/MG/PG) - dùng cho các chip lọc nhanh
+        if ($request->filled('grade') && in_array($request->input('grade'), Product::GRADES, true)) {
+            $query->where('grade', $request->input('grade'));
+        }
+
+        // Nhóm danh mục: gunpla / tools / figures
+        if ($request->filled('kind') && array_key_exists($request->input('kind'), Category::KINDS)) {
+            $query->whereHas('category', fn ($c) => $c->where('kind', $request->input('kind')));
+        }
+
+        if ($request->boolean('featured')) {
+            $query->where('is_featured', true);
+        }
+
         if ($request->filled('series') && is_string($request->input('series'))) {
             $query->where('series', $request->input('series'));
         }

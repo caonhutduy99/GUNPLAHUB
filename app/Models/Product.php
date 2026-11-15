@@ -37,6 +37,9 @@ class Product extends Model
         'series',
         'image',
         'status',
+        'is_featured',
+        'description',
+        'accessories',
     ];
 
     protected function casts(): array
@@ -45,6 +48,7 @@ class Product extends Model
             'cost_price' => 'decimal:2',
             'price' => 'decimal:2',
             'stock_quantity' => 'integer',
+            'is_featured' => 'boolean',
         ];
     }
 
@@ -52,6 +56,17 @@ class Product extends Model
     public function getRouteKeyName(): string
     {
         return 'sku';
+    }
+
+    /** Danh sách phụ kiện đi kèm: admin nhập mỗi dòng một mục, bỏ ký tự gạch đầu dòng nếu có. */
+    public function getAccessoryListAttribute(): array
+    {
+        $lines = preg_split('/\R/u', (string) $this->accessories) ?: [];
+
+        return array_values(array_filter(array_map(
+            fn (string $line) => trim(preg_replace('/^\s*[-•*·]+\s*/u', '', $line)),
+            $lines
+        ), fn (string $line) => $line !== ''));
     }
 
     public function getImageUrlAttribute(): ?string

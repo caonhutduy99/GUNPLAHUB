@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" role="img" aria-label="Thanh toán khi nhận hàng (COD)">
+  <!-- COD không có nhà cung cấp riêng: dùng biểu tượng tiền mặt -->
+  <g fill="none" stroke="#3d4655" stroke-width="2" stroke-linejoin="round">
+    <rect x="12" y="10" width="30" height="20" rx="3"/>
+    <circle cx="27" cy="20" r="5"/>
+    <path d="M17 15h2M35 25h2" stroke-linecap="round"/>
+  </g>
+  <text x="50" y="26" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" fill="#3d4655">COD</text>
+</svg>

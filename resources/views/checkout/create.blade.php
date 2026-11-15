@@ -90,7 +90,7 @@
                             <input class="form-check-input mt-0 flex-shrink-0" type="radio" name="payment_method" id="pay_cod" value="COD" checked>
                             <div class="d-flex align-items-center justify-content-between flex-grow-1 payment-option-content">
                                 <div>
-                                    <div class="fw-bold"><x-icon name="wallet" class="text-success me-2" />Thanh toán khi nhận hàng (COD)</div>
+                                    <div class="fw-bold"><img src="{{ asset('logos/payments/cod.svg') }}" alt="" class="pay-logo-sm me-2">Thanh toán khi nhận hàng (COD)</div>
                                     <div class="small text-muted">Nhận mô hình, kiểm tra hộp nguyên seal rồi mới thanh toán cho shipper.</div>
                                 </div>
                                 <span class="badge bg-secondary-subtle text-secondary small">Phổ biến</span>
@@ -103,7 +103,7 @@
                                    @checked(old('payment_method') === 'VIETQR')>
                             <div class="d-flex align-items-center justify-content-between flex-grow-1 payment-option-content">
                                 <div>
-                                    <div class="fw-bold"><x-icon name="scan-qr-code" class="text-primary me-2" />VietQR Chuyển khoản (Sandbox)</div>
+                                    <div class="fw-bold"><img src="{{ asset('logos/payments/vietqr.svg') }}" alt="" class="pay-logo-sm me-2">VietQR Chuyển khoản (Sandbox)</div>
                                     <div class="small text-muted">Quét mã QR chuyển khoản nhanh qua ứng dụng mọi ngân hàng tại Việt Nam.</div>
                                 </div>
                                 <span class="badge bg-primary-subtle text-primary small">Nhanh chóng</span>
@@ -116,7 +116,7 @@
                                    @checked(old('payment_method') === 'VNPAY')>
                             <div class="d-flex align-items-center justify-content-between flex-grow-1 payment-option-content">
                                 <div>
-                                    <div class="fw-bold"><x-icon name="shield-check" class="text-info me-2" />Cổng thanh toán VNPay Sandbox</div>
+                                    <div class="fw-bold"><img src="{{ asset('logos/payments/vnpay.svg') }}" alt="" class="pay-logo-sm me-2">Cổng thanh toán VNPay Sandbox</div>
                                     <div class="small text-muted">Mô phỏng thanh toán trực tuyến qua cổng VNPay điện tử.</div>
                                 </div>
                                 <span class="badge bg-info-subtle text-info small">Online</span>

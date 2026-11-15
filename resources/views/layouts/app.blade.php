@@ -30,6 +30,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link href="{{ asset('css/gunplahub.css') }}?v={{ filemtime(public_path('css/gunplahub.css')) }}" rel="stylesheet">
     @stack('styles')
 </head>
@@ -37,13 +38,14 @@
 
 {{-- Thanh điều hướng --}}
 <nav class="navbar navbar-expand-lg gh-navbar sticky-top">
-    <div class="{{ $isAdmin ? 'container-fluid px-3 px-lg-4' : 'container' }}">
+    <div class="{{ $isAdmin ? 'container-fluid px-3 px-lg-4' : 'container-fluid container-xl px-3' }}">
         @if($isAdmin)
             <button class="navbar-toggler d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Mở menu quản trị">
                 <x-icon name="menu" size="1.25rem" />
             </button>
         @endif
-        <a class="navbar-brand gh-brand me-3" href="{{ route('home') }}">
+        <a class="navbar-brand gh-brand has-logo me-3" href="{{ route('home') }}" aria-label="GunplaHub - Trang chủ">
+            <img class="gh-logo" src="{{ asset('images/brand/logo-96.png') }}" srcset="{{ asset('images/brand/logo.png') }} 2x" width="40" height="40" alt="GunplaHub">
             <span><strong>Gunpla</strong>Hub</span>
             @if($isAdmin)<span class="gh-brand-sub">Quản trị</span>@endif
         </a>
@@ -90,7 +92,7 @@
     {{-- Thanh bên quản trị: mục đang chọn có thanh nhấn bên trái --}}
     <aside class="gh-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="adminSidebar" aria-label="Menu quản trị">
         <div class="offcanvas-header d-lg-none">
-            <span class="gh-brand"><span><strong>Gunpla</strong>Hub</span><span class="gh-brand-sub">Quản trị</span></span>
+            <span class="gh-brand has-logo"><img class="gh-logo" src="{{ asset('images/brand/logo-96.png') }}" srcset="{{ asset('images/brand/logo.png') }} 2x" width="40" height="40" alt="GunplaHub"><span><strong>Gunpla</strong>Hub</span><span class="gh-brand-sub">Quản trị</span></span>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Đóng"></button>
         </div>
         <div class="offcanvas-body d-block py-2 px-0">
@@ -174,7 +176,7 @@
     <div class="container">
         <div class="row g-4 mb-4">
             <div class="col-lg-4 col-md-6">
-                <a class="gh-brand mb-3" href="{{ route('home') }}"><span><strong>Gunpla</strong>Hub</span></a>
+                <a class="gh-brand has-logo mb-3" href="{{ route('home') }}"><img class="gh-logo" src="{{ asset('images/brand/logo-96.png') }}" srcset="{{ asset('images/brand/logo.png') }} 2x" width="40" height="40" alt="GunplaHub"><span><strong>Gunpla</strong>Hub</span></a>
                 <p class="text-muted small mb-3 lh-base">
                     GunplaHub chuyên cung cấp các dòng mô hình Gundam chính hãng Bandai Namco Nhật Bản, phụ kiện nâng cấp và dụng cụ lắp ráp cho Builder tại Việt Nam.
                 </p>
@@ -212,13 +214,10 @@
             <div class="col-lg-3 col-md-6">
                 <h6 class="gh-foot-title">Phương thức thanh toán</h6>
                 <p class="text-muted small mb-3">Hỗ trợ đa dạng phương thức thanh toán an toàn, tiện lợi.</p>
-                <div class="d-flex flex-wrap gap-2 mb-3">
-                    <span class="badge border bg-body-tertiary text-body fw-normal px-2 py-1"><x-icon name="wallet" class="me-1" />Tiền mặt (COD)</span>
-                    <span class="badge border bg-body-tertiary text-body fw-normal px-2 py-1"><x-icon name="qr-code" class="me-1" />VietQR</span>
-                    <span class="badge border bg-body-tertiary text-body fw-normal px-2 py-1"><x-icon name="credit-card" class="me-1" />VNPay</span>
-                </div>
-                <div class="gh-package-note p-2 small">
-                    <x-icon name="package-open" class="text-accent me-1" />Đóng gói 3 lớp chống móp hộp khi vận chuyển xa.
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="pay-logo" title="Thanh toán khi nhận hàng (COD)"><img src="{{ asset('logos/payments/cod.svg') }}" alt="Thanh toán khi nhận hàng (COD)"></span>
+                    <span class="pay-logo" title="VietQR"><img src="{{ asset('logos/payments/vietqr.svg') }}" alt="VietQR"></span>
+                    <span class="pay-logo" title="VNPay"><img src="{{ asset('logos/payments/vnpay.svg') }}" alt="VNPay"></span>
                 </div>
             </div>
         </div>

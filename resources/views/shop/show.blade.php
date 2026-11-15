@@ -237,6 +237,32 @@
     </div>
 </div>
 
+{{-- Mô tả sản phẩm và phụ kiện đi kèm (do admin nhập) --}}
+@if(filled($product->description) || count($product->accessory_list) > 0)
+    <section class="card bar-accent mb-4">
+        <div class="card-body p-4">
+            <h2 class="gh-section-title mb-3">Mô tả sản phẩm</h2>
+
+            @if(filled($product->description))
+                <div class="gh-prose">
+                    @foreach(preg_split('/\R{2,}/u', trim($product->description)) as $paragraph)
+                        <p>{!! nl2br(e($paragraph)) !!}</p>
+                    @endforeach
+                </div>
+            @endif
+
+            @if(count($product->accessory_list) > 0)
+                <h3 class="gh-subtitle mt-4 mb-2">Phụ kiện đi kèm</h3>
+                <ul class="gh-dot-list">
+                    @foreach($product->accessory_list as $accessory)
+                        <li>{{ $accessory }}</li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
+    </section>
+@endif
+
 {{-- Sản phẩm liên quan --}}
 @if($related->isNotEmpty())
     <div class="mb-5">

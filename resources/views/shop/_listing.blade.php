@@ -14,7 +14,7 @@
                 <span class="fw-bold d-flex align-items-center gap-2" style="font-size: 0.95rem;">
                     <x-icon name="funnel" class="text-accent" /> Bộ lọc tìm kiếm
                 </span>
-                @if(request()->hasAny(['q', 'brand_id', 'category_id', 'price_range', 'price_min', 'price_max', 'series', 'in_stock']))
+                @if(request()->hasAny(['q', 'brand_id', 'category_id', 'grade', 'kind', 'featured', 'price_range', 'price_min', 'price_max', 'series', 'in_stock']))
                     <a href="{{ $action }}" class="badge bg-body-secondary text-body text-decoration-none border px-2 py-1">
                         Xóa lọc
                     </a>
@@ -69,18 +69,26 @@
                     @endif
                 </div>
 
-                {{-- Cấp độ (Grade) --}}
+                {{-- Loại sản phẩm (danh mục), nhóm theo Gundam / Dụng cụ / Mô hình nhân vật --}}
                 <div class="mb-3 border-top pt-3" style="border-color: var(--gh-border) !important;">
-                    <label class="form-label small fw-bold text-uppercase text-muted" style="letter-spacing: 0.05em; font-size: 0.75rem;">Cấp độ (Grade)</label>
-                    @foreach($categories as $category)
-                        <div class="form-check form-check-sm mb-1">
-                            <input class="form-check-input" type="checkbox" name="category_id[]" value="{{ $category->id }}"
-                                   id="cat{{ $category->id }}" @checked(in_array($category->id, (array) request('category_id', [])))>
-                            <label class="form-check-label small" for="cat{{ $category->id }}">{{ $category->short_name }}</label>
-                        </div>
+                    <label class="form-label small fw-bold text-muted" style="font-size: 0.8rem;">Loại sản phẩm</label>
+                    @foreach($categories->groupBy('kind') as $kind => $group)
+                        <div class="small fw-semibold text-muted mt-2 mb-1">{{ \App\Models\Category::KINDS[$kind] ?? $kind }}</div>
+                        @foreach($group as $category)
+                            <div class="form-check form-check-sm mb-1">
+                                <input class="form-check-input" type="checkbox" name="category_id[]" value="{{ $category->id }}"
+                                       id="cat{{ $category->id }}" @checked(in_array($category->id, (array) request('category_id', [])))>
+                                <label class="form-check-label small" for="cat{{ $category->id }}">{{ $category->short_name }}</label>
+                            </div>
+                        @endforeach
+                    @endforeach
+                    {{-- Giữ lại các lối tắt đang áp dụng khi bấm "Lọc" --}}
+                    @foreach(['grade', 'kind', 'featured'] as $keep)
+                        @if(request()->filled($keep))
+                            <input type="hidden" name="{{ $keep }}" value="{{ request($keep) }}">
+                        @endif
                     @endforeach
                 </div>
-
                 {{-- Mức giá --}}
                 <div class="mb-3 border-top pt-3" style="border-color: var(--gh-border) !important;">
                     <label class="form-label small fw-bold text-uppercase text-muted" style="letter-spacing: 0.05em; font-size: 0.75rem;">Khoảng giá</label>

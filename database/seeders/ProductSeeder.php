@@ -18,7 +18,7 @@ class ProductSeeder extends Seeder
 
         // [sku, danh mục, hãng, tên, giá (VNĐ), tồn kho, grade, tỷ lệ, series, trạng thái]
         // SKU bắt đầu bằng mã hãng. Giá và tồn kho chỉ là DỮ LIỆU MẪU để phát triển/demo.
-        // Phụ kiện (decal, sơn, dụng cụ) không có grade, tỷ lệ, series.
+        // Dụng cụ và mô hình nhân vật không có grade, tỷ lệ, series.
         $items = [
             ['BAN-HG-UC-001', 'Gunpla HG', 'Bandai', 'HG 1/144 RX-78-2 Gundam (Revive)', 350000, 25, 'HG', '1/144', 'UC', 'Còn hàng'],
             ['BAN-HG-UC-002', 'Gunpla HG', 'Bandai', 'HG 1/144 Zaku II (Char Aznable)', 320000, 18, 'HG', '1/144', 'UC', 'Còn hàng'],
@@ -42,10 +42,14 @@ class ProductSeeder extends Seeder
             ['BAN-EG-UC-002', 'Gunpla EG', 'Bandai', 'EG 1/144 Zaku II', 170000, 15, 'EG', '1/144', 'UC', 'Ngừng kinh doanh'],
             ['DAB-MG-001', 'Gunpla MG', 'Daban', 'MG 1/100 Strike Freedom Gundam (Daban)', 790000, 10, 'MG', '1/100', 'SEED', 'Còn hàng'],
             ['SHS-MG-001', 'Gunpla MG', 'ShenShou model', 'MG 1/100 Hi-Nu Gundam (ShenShou)', 850000, 6, 'MG', '1/100', 'UC', 'Còn hàng'],
-            ['BAN-DEC-001', 'Decal nước – WaterSlide Decal', 'Bandai', 'Decal nước Gundam đa dụng 1/144', 45000, 30, null, null, null, 'Còn hàng'],
-            ['SUP-PAINT-001', 'Sơn – Paint Color', 'SUPA model', 'Sơn mô hình SUPA màu xám Gundam 20ml', 35000, 50, null, null, null, 'Còn hàng'],
-            ['CHL-TOOL-001', 'Dụng cụ – Tools', 'ChangLong', 'Kìm cắt runner ChangLong', 120000, 25, null, null, null, 'Còn hàng'],
-            ['GAO-TOOL-001', 'Dụng cụ – Tools', 'GaoGao', 'Bộ giấy nhám đánh bóng GaoGao', 60000, 40, null, null, null, 'Còn hàng'],
+            ['SUP-PAINT-001', 'Top coat & sơn phủ', 'SUPA model', 'Sơn phủ mờ SUPA 20ml', 35000, 50, null, null, null, 'Còn hàng'],
+            ['CHL-TOOL-001', 'Kìm cắt (Nipper)', 'ChangLong', 'Kìm cắt runner ChangLong', 120000, 25, null, null, null, 'Còn hàng'],
+            ['GAO-GLUE-001', 'Keo dán', 'GaoGao', 'Keo dán mô hình GaoGao 20ml', 60000, 40, null, null, null, 'Còn hàng'],
+            ['BAN-BASE-001', 'Action Base', 'Bandai', 'Action Base 1 (Clear)', 180000, 20, null, null, null, 'Còn hàng'],
+            ['GAO-DISP-001', 'Display Box', 'GaoGao', 'Hộp trưng bày mô hình 1/100', 150000, 15, null, null, null, 'Còn hàng'],
+            ['BAN-DB-001', 'Dragon Ball', 'Bandai', 'Figure-rise Standard Son Goku', 450000, 10, null, null, null, 'Còn hàng'],
+            ['BAN-NGE-001', 'Neon Genesis Evangelion', 'Bandai', 'Mô hình Evangelion Unit-01', 520000, 8, null, null, null, 'Còn hàng'],
+            ['BAN-30MS-001', '30MS', 'Bandai', '30MS Option Armor (mẫu)', 380000, 12, null, null, null, 'Còn hàng'],
         ];
 
         foreach ($items as [$sku, $categoryName, $brandName, $name, $price, $stock, $grade, $scale, $series, $status]) {
@@ -79,5 +83,15 @@ class ProductSeeder extends Seeder
                 ]);
             }
         }
+
+        // Sản phẩm nổi bật mẫu cho trang chủ (admin có thể đổi trong trang sửa sản phẩm)
+        Product::whereIn('sku', ['BAN-MG-UC-002', 'BAN-PG-UC-001', 'BAN-MG-SEED-001', 'BAN-RG-SEED-001'])
+            ->update(['is_featured' => true]);
+
+        // Mô tả và phụ kiện đi kèm mẫu (chỉ điền khi chưa có nội dung)
+        Product::where('sku', 'BAN-RG-UC-001')->whereNull('description')->update([
+            'description' => 'Mẫu Real Grade tỷ lệ 1/144 với khung xương bên trong và cơ cấu khớp chi tiết, phù hợp cho người đã quen lắp Gunpla.',
+            'accessories' => "Beam Rifle\nBeam Saber x2\nShield\nHyper Bazooka\nBộ bàn tay thay thế\nDecal nước",
+        ]);
     }
 }

@@ -33,6 +33,23 @@ Toàn bộ giao diện dùng một stylesheet duy nhất: `public/css/gunplahub.
 - Hai bộ màu **sáng/tối** khai báo bằng biến CSS ở đầu file (`--gh-bg`, `--gh-surface`, `--gh-ink`, `--gh-accent`...). Muốn đổi màu chủ đạo chỉ cần sửa `--gh-accent` ở hai khối `:root` và `[data-bs-theme="dark"]`.
 - Trang quản trị dùng thanh bên trái; trang khách hàng dùng thanh điều hướng phía trên.
 
+### Nội dung trang chủ và danh mục
+
+- Danh mục chia thành 3 nhóm (cột `categories.kind`): **Gundam / Mecha**, **Dụng cụ**, **Mô hình nhân vật**. Admin đổi nhóm ở trang Quản lý danh mục.
+- Trang chủ gồm banner, thanh danh mục và 3 khối: **Sản phẩm nổi bật** (admin đánh dấu trong form sản phẩm; chưa đánh dấu thì lấy các sản phẩm còn hàng có giá cao nhất), **Hàng mới về** và **Bán chạy** (xếp theo số lượng ở các đơn đã giao).
+- Form sản phẩm có thêm **Mô tả sản phẩm** và **Phụ kiện đi kèm** (mỗi dòng một mục, hiển thị thành danh sách có chấm ở trang chi tiết).
+
+### Ảnh và logo có thể thay
+
+| Tệp | Công dụng |
+|---|---|
+| `public/images/banner/home.jpg`, `home-900.jpg` | Banner trang chủ (bản đầy đủ và bản cho điện thoại) |
+| `public/images/brand/logo.png`, `logo-96.png`, `public/favicon.png` | Logo cửa hàng ở thanh điều hướng và biểu tượng tab |
+| `public/images/grades/{hg,rg,mg,pg}.png` | Logo các dòng Gunpla ở thanh danh mục (nền trong suốt, hiển thị trên ô tối) |
+| `public/images/categories/tools.png` | Ảnh mục Dụng cụ |
+| `public/images/categories/figure.png` (tùy chọn) | Ảnh mục Mô hình nhân vật; chưa có thì dùng biểu tượng mặc định |
+| `public/logos/payments/{cod,vietqr,vnpay}.svg` | Logo phương thức thanh toán. Hiện là logo **tạm**, hãy thay bằng logo chính thức của VNPay và VietQR (giữ nguyên tên tệp) |
+
 ## Yêu cầu
 
 - PHP >= 8.3, Composer

@@ -21,11 +21,15 @@
         <label for="category_id" class="form-label">Cấp độ / Loại sản phẩm</label>
         <select id="category_id" name="category_id" class="form-select @error('category_id') is-invalid @enderror" required>
             <option value="">Chọn </option>
-            @foreach($categories as $category)
-                <option value="{{ $category->id }}"
-                    @selected(old('category_id', $editing ? $product->category_id : '') == $category->id)>
-                    {{ $category->name }}
-                </option>
+            @foreach($categories->groupBy('kind') as $kind => $group)
+                <optgroup label="{{ \App\Models\Category::KINDS[$kind] ?? $kind }}">
+                    @foreach($group as $category)
+                        <option value="{{ $category->id }}"
+                            @selected(old('category_id', $editing ? $product->category_id : '') == $category->id)>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </optgroup>
             @endforeach
         </select>
         @error('category_id')
@@ -153,6 +157,36 @@
         </select>
         <div class="form-text">"Còn hàng" và "Hết hàng" tự động theo số lượng tồn kho. Chọn "Ngừng kinh doanh" để ẩn sản phẩm khỏi cửa hàng.</div>
         @error('status')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <div class="col-12">
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="is_featured" name="is_featured" value="1"
+                   @checked(old('is_featured', $editing ? $product->is_featured : false))>
+            <label class="form-check-label" for="is_featured">Sản phẩm nổi bật (hiển thị ở khối "Sản phẩm nổi bật" trên trang chủ)</label>
+        </div>
+        <div class="form-text">Nếu chưa đánh dấu sản phẩm nào, trang chủ tự lấy các sản phẩm còn hàng có giá cao nhất.</div>
+    </div>
+
+    <div class="col-12">
+        <label for="description" class="form-label">Mô tả sản phẩm</label>
+        <textarea id="description" name="description" rows="4" maxlength="5000"
+                  class="form-control @error('description') is-invalid @enderror"
+                  placeholder="Giới thiệu ngắn về sản phẩm, đặc điểm nổi bật...">{{ old('description', $editing ? $product->description : '') }}</textarea>
+        @error('description')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <div class="col-12">
+        <label for="accessories" class="form-label">Phụ kiện đi kèm</label>
+        <textarea id="accessories" name="accessories" rows="5" maxlength="2000"
+                  class="form-control @error('accessories') is-invalid @enderror"
+                  placeholder="Mỗi dòng là một phụ kiện, ví dụ:&#10;Beam Rifle&#10;Beam Saber x2&#10;Shield">{{ old('accessories', $editing ? $product->accessories : '') }}</textarea>
+        <div class="form-text">Nhập mỗi phụ kiện trên một dòng; trang sản phẩm sẽ hiển thị thành danh sách có dấu chấm đầu dòng.</div>
+        @error('accessories')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>

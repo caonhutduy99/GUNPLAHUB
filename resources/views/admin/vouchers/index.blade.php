@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h3 class="mb-0"><x-icon name="ticket" class="me-2" />Quản lý mã giảm giá</h3>
     <a href="{{ route('admin.vouchers.create') }}" class="btn btn-dark">
-        <x-icon name="plus" class="me-1" />Thêm mã giảm giá
+        + Thêm mã giảm giá
     </a>
 </div>
 
@@ -52,7 +52,7 @@
                     <th class="text-center">Lượt sử dụng</th>
                     <th>Ngày hết hạn</th>
                     <th class="text-center">Trạng thái</th>
-                    <th class="text-end">Thao tác</th>
+                    <th style="width: 180px;"></th>
                 </tr>
             </thead>
             <tbody>
@@ -86,20 +86,14 @@
                             </span>
                         </td>
                         <td class="text-end">
-                            <div class="btn-group btn-group-sm">
-                                <a href="{{ route('admin.vouchers.edit', $voucher) }}" class="btn btn-outline-primary" title="Sửa">
-                                    <x-icon name="settings" />
-                                </a>
-                                <form method="POST" action="{{ route('admin.vouchers.destroy', $voucher) }}"
-                                      onsubmit="return confirm('Bạn có chắc muốn xóa hoặc tạm ngừng mã giảm giá {{ $voucher->code }}?');"
-                                      class="d-inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-outline-danger" title="Xóa/Tạm ngừng">
-                                        <x-icon name="trash" />
-                                    </button>
-                                </form>
-                            </div>
+                            <a href="{{ route('admin.vouchers.edit', $voucher) }}" class="btn btn-sm btn-outline-primary">Sửa</a>
+                            <form method="POST" action="{{ route('admin.vouchers.destroy', $voucher) }}"
+                                  onsubmit="return confirm('Bạn có chắc muốn xóa hoặc tạm ngừng mã giảm giá {{ $voucher->code }}?');"
+                                  class="d-inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                            </form>
                         </td>
                     </tr>
                 @empty

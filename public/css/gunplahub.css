@@ -697,6 +697,8 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
     border-radius: 1px;
 }
 .gh-brand strong { font-weight: 700; }
+.gh-brand.has-logo::before { display: none; }
+.gh-logo { width: 40px; height: 40px; border-radius: var(--gh-r); border: 1px solid var(--gh-line); background: #fdfaf3; object-fit: cover; }
 .gh-brand-sub { font-size: 0.8rem; font-weight: 500; color: var(--gh-muted); margin-left: 0.1rem; }
 
 .gh-nav-link {
@@ -726,9 +728,10 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 .navbar-toggler { border: 1px solid var(--gh-line-strong); border-radius: var(--gh-r); color: var(--gh-ink); padding: 0.35rem 0.5rem; }
 .navbar-toggler:focus { box-shadow: 0 0 0 3px rgba(var(--gh-accent-rgb), 0.22); }
 
-.gh-tools { gap: 0.5rem; }
-.gh-search { position: relative; }
-.gh-search .form-control { width: 260px; padding-left: 2.2rem; height: 38px; font-size: 0.88rem; background: var(--gh-surface-2); border-color: var(--gh-line); }
+.gh-tools { gap: 0.5rem; flex-wrap: nowrap; }
+.gh-tools > * { flex-shrink: 0; }
+.gh-search { position: relative; flex-shrink: 1; min-width: 140px; }
+.gh-search .form-control { width: 240px; max-width: 100%; padding-left: 2.2rem; height: 38px; font-size: 0.88rem; background: var(--gh-surface-2); border-color: var(--gh-line); transition: width 0.2s ease; }
 .gh-search .form-control:focus { background: var(--gh-surface); }
 .gh-search .gh-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--gh-muted); pointer-events: none; }
 
@@ -797,9 +800,16 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
     text-align: center;
 }
 
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .gh-tools { gap: 0.35rem; }
+    .gh-search .form-control { width: 170px; }
+    .gh-cart { padding: 0 0.65rem; font-size: 0.84rem; }
+}
+
 @media (max-width: 991.98px) {
-    .gh-tools { padding: 0.75rem 0 0.25rem; }
-    .gh-search { flex: 1 1 100%; }
+    .gh-tools { padding: 0.75rem 0 0.25rem; flex-wrap: wrap; }
+    .gh-tools > * { flex-shrink: initial; }
+    .gh-search { flex: 1 1 100%; min-width: 100%; }
     .gh-search .form-control { width: 100%; }
 }
 
@@ -957,17 +967,38 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 .grade-chip {
     display: inline-flex;
     align-items: center;
-    padding: 0.4rem 0.85rem;
+    justify-content: center;
+    min-width: 92px;
+    height: 46px;
+    padding: 0.3rem 0.9rem;
+    background: #15171c;
+    border: 1px solid #2c303a;
+    border-left: var(--gh-bar) solid var(--gh-accent);
+    border-radius: var(--gh-r);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.grade-chip img { display: block; height: 34px; width: auto; }
+.grade-chip:hover { background: #20232b; border-color: var(--gh-accent); }
+
+.kind-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 46px;
+    padding: 0.3rem 0.9rem 0.3rem 0.4rem;
     background: var(--gh-surface);
     border: 1px solid var(--gh-line-strong);
     border-left: var(--gh-bar) solid var(--gh-accent);
     border-radius: var(--gh-r);
     color: var(--gh-ink);
-    font-size: 0.84rem;
+    font-size: 0.88rem;
     font-weight: 600;
     text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.grade-chip:hover { background: var(--gh-accent-soft); color: var(--gh-accent); }
+.kind-chip:hover { background: var(--gh-accent-soft); border-color: var(--gh-accent); color: var(--gh-ink); }
+.chip-art { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 34px; background: var(--gh-surface-2); border-radius: 4px; }
+.chip-art img { display: block; height: 28px; width: auto; max-width: 36px; object-fit: contain; }
 
 .mega-wrap { position: relative; }
 .mega-panel {
@@ -1002,16 +1033,18 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
     position: absolute;
     top: 0;
     left: 250px;
-    width: min(720px, 75vw);
+    width: min(520px, 75vw);
     min-height: 100%;
     padding: 1.4rem;
     background: var(--gh-surface);
     border: 1px solid var(--gh-line);
     border-radius: 0 var(--gh-r-card) var(--gh-r-card) 0;
     box-shadow: var(--gh-shadow-float);
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
 }
+.mega-sub--narrow { width: 320px; grid-template-columns: 1fr; }
+.mega-sub .mega-all { margin-top: 0.4rem; padding-top: 0.6rem; border-top: 1px solid var(--gh-line); color: var(--gh-accent); font-weight: 600; }
 .mega-left li.has-sub:hover .mega-sub { display: grid; }
 .mega-sub h6 { margin-bottom: 0.6rem; padding-left: 0.55rem; border-left: var(--gh-bar) solid var(--gh-accent); font-size: 0.85rem; font-weight: 600; }
 .mega-sub a { display: block; padding: 0.3rem 0; color: var(--gh-ink-2); font-size: 0.88rem; text-decoration: none; }
@@ -1020,7 +1053,76 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
     .mega-sub { position: static; width: auto; border: 0; box-shadow: none; grid-template-columns: 1fr; }
 }
 
-/* Trang chủ: khối giới thiệu */
+/* Trang chủ: banner và các khối sản phẩm */
+.gh-hero-banner,
+.gh-banner {
+    position: relative;
+    display: block !important;
+    overflow: hidden;
+    background: #14171c;
+    border: 1px solid var(--gh-line);
+    border-radius: var(--gh-r-card);
+}
+.gh-hero-banner::before,
+.gh-banner::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--gh-bar);
+    background: var(--gh-accent);
+}
+.gh-hero-banner img,
+.gh-banner img { display: block; width: 100%; height: auto; }
+
+.gh-section-title {
+    padding-left: 0.75rem;
+    border-left: var(--gh-bar) solid var(--gh-accent);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+.gh-subtitle {
+    padding-left: 0.6rem;
+    border-left: var(--gh-bar) solid var(--gh-line-strong);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+/* Mô tả sản phẩm */
+.gh-prose p { max-width: 75ch; margin-bottom: 0.85rem; color: var(--gh-ink-2); line-height: 1.7; }
+.gh-dot-list { margin: 0; padding: 0; list-style: none; max-width: 75ch; }
+.gh-dot-list li { position: relative; padding: 0.3rem 0 0.3rem 1.4rem; color: var(--gh-ink-2); }
+.gh-dot-list li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.82rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gh-accent);
+}
+
+/* Logo phương thức thanh toán */
+.pay-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 44px;
+    padding: 0.35rem 0.5rem;
+    background: #ffffff;
+    border: 1px solid var(--gh-line-strong);
+    border-radius: var(--gh-r);
+}
+.pay-logo img { display: block; max-width: 100%; max-height: 100%; }
+.pay-logo-sm { height: 26px; width: auto; vertical-align: middle; padding: 2px 6px; background: #ffffff; border: 1px solid var(--gh-line); border-radius: 4px; }
+
+/* Trang chủ: khối giới thiệu (không còn dùng, giữ lại cho các trang khác) */
 .gh-hero-title { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 .gh-hero-text { max-width: 600px; color: var(--gh-ink-2); font-size: 1.02rem; line-height: 1.65; }
 .brand-showcase { max-width: 330px; }

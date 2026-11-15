@@ -23,6 +23,19 @@
                     </div>
 
                     <div class="mb-3">
+                        <label for="kind" class="form-label">Nhóm danh mục</label>
+                        <select id="kind" name="kind" class="form-select @error('kind') is-invalid @enderror" required>
+                            @foreach(\App\Models\Category::KINDS as $key => $label)
+                                <option value="{{ $key }}" @selected(old('kind', $category->kind) === $key)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <div class="form-text">Quyết định danh mục nằm ở mục nào trong menu cửa hàng. Chỉ nhóm "Gundam / Mecha" yêu cầu tỷ lệ và series.</div>
+                        @error('kind')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
                         <label for="sort_order" class="form-label">Thứ tự hiển thị</label>
                         <input type="number" id="sort_order" name="sort_order" min="0" max="999"
                                value="{{ old('sort_order', $category->sort_order) }}"

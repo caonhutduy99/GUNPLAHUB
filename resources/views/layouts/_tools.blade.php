@@ -6,7 +6,7 @@
         ? (int) $toolsUser->cartItems()->sum('quantity')
         : 0;
 @endphp
-<div class="gh-tools d-flex align-items-center flex-wrap ms-lg-auto">
+<div class="gh-tools d-flex align-items-center flex-nowrap ms-lg-auto">
     @unless($toolsIsAdmin)
         <form class="gh-search" method="GET" action="{{ route('products.index') }}" role="search">
             <x-icon name="search" size="1rem" />
@@ -29,11 +29,11 @@
     @endunless
 
     @guest
-        <a href="{{ route('login') }}" class="btn btn-outline-secondary gh-cart">Đăng nhập</a>
-        <a href="{{ route('register') }}" class="btn btn-outline-primary gh-cart">Đăng ký</a>
+        <a href="{{ route('login') }}" class="btn btn-outline-secondary gh-cart text-nowrap">Đăng nhập</a>
+        <a href="{{ route('register') }}" class="btn btn-outline-primary gh-cart text-nowrap">Đăng ký</a>
     @else
         <div class="dropdown">
-            <button class="gh-account" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <button class="gh-account text-nowrap" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <span class="gh-avatar">{{ mb_strtoupper(mb_substr($toolsUser->full_name, 0, 1)) }}</span>
                 <span class="gh-account-name">{{ $toolsUser->full_name }}</span>
                 <x-icon name="chevron-down" size="0.8rem" class="text-muted" />
@@ -60,7 +60,7 @@
     @endguest
 
     @unless($toolsIsAdmin)
-        <a href="{{ route('cart.index') }}" class="btn btn-primary gh-cart text-decoration-none" title="Giỏ hàng">
+        <a href="{{ route('cart.index') }}" class="btn btn-primary gh-cart text-decoration-none text-nowrap" title="Giỏ hàng">
             <x-icon name="shopping-cart" size="1.1rem" />
             <span>Giỏ hàng</span>
             @if($toolsCartCount > 0)

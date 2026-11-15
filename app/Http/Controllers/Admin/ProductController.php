@@ -82,6 +82,7 @@ class ProductController extends Controller
         unset($data['images'], $data['price_note']);
 
         $data['grade'] = $this->gradeFor($category);
+        $data['is_featured'] = $request->boolean('is_featured');
         $data['status'] = $this->syncStatus($data['status'], (int) $data['stock_quantity']);
         $imagePaths = $this->saveImages($request);
         $data['image'] = $imagePaths[0] ?? null;
@@ -132,6 +133,7 @@ class ProductController extends Controller
         unset($data['images'], $data['price_note']);
 
         $data['grade'] = $this->gradeFor($category);
+        $data['is_featured'] = $request->boolean('is_featured');
         $data['status'] = $this->syncStatus($data['status'], (int) $data['stock_quantity']);
 
         $imagePaths = $this->saveImages($request);
@@ -250,6 +252,9 @@ class ProductController extends Controller
             'scale' => [$requiredIfGunpla, Rule::in(Product::SCALES)],
             'series' => [$requiredIfGunpla, 'string', 'max:50'],
             'status' => ['required', Rule::in(Product::STATUSES)],
+            'is_featured' => ['nullable', 'boolean'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'accessories' => ['nullable', 'string', 'max:2000'],
             'images' => ['nullable', 'array', 'max:'.max(0, 8 - ($product?->images()->count() ?? 0))],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
@@ -270,6 +275,8 @@ class ProductController extends Controller
             'scale' => 'Tỷ lệ',
             'series' => 'Series',
             'status' => 'Trạng thái',
+            'description' => 'Mô tả sản phẩm',
+            'accessories' => 'Phụ kiện đi kèm',
             'images' => 'Ảnh sản phẩm',
             'images.*' => 'Ảnh sản phẩm',
         ];

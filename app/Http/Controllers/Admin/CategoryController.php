@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Support\ValidationMessages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
@@ -23,10 +24,11 @@ class CategoryController extends Controller
         $data = $request->validate(
             [
                 'name' => ['required', 'string', 'max:50', 'unique:categories,name'],
+                'kind' => ['required', Rule::in(array_keys(Category::KINDS))],
                 'sort_order' => ['nullable', 'integer', 'min:0', 'max:999'],
             ],
             ValidationMessages::common(),
-            ['name' => 'Tên danh mục', 'sort_order' => 'Thứ tự hiển thị']
+            ['name' => 'Tên danh mục', 'kind' => 'Nhóm danh mục', 'sort_order' => 'Thứ tự hiển thị']
         );
         $data['sort_order'] = $data['sort_order'] ?? 100;
 
@@ -46,10 +48,11 @@ class CategoryController extends Controller
         $data = $request->validate(
             [
                 'name' => ['required', 'string', 'max:50', 'unique:categories,name,' . $category->id],
+                'kind' => ['required', Rule::in(array_keys(Category::KINDS))],
                 'sort_order' => ['nullable', 'integer', 'min:0', 'max:999'],
             ],
             ValidationMessages::common(),
-            ['name' => 'Tên danh mục', 'sort_order' => 'Thứ tự hiển thị']
+            ['name' => 'Tên danh mục', 'kind' => 'Nhóm danh mục', 'sort_order' => 'Thứ tự hiển thị']
         );
         $data['sort_order'] = $data['sort_order'] ?? 100;
 
