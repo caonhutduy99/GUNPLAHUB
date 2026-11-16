@@ -23,10 +23,18 @@ class ReportController extends Controller
     {
         [$from, $to, $period] = $this->resolveRange($request);
 
+        $month = Carbon::today()->startOfMonth();
+        $end = Carbon::today()->endOfDay();
+        $pendingStatuses = [Order::PENDING, Order::CONFIRMED, Order::AWAITING_PICKUP, Order::PICKED_UP, Order::SHIPPING, Order::CANCEL_PENDING];
+
         return view('admin.reports.revenue', $this->revenueData($from, $to, $period) + [
             'from' => $from,
             'to' => $to,
             'period' => $period,
+            'pendingValue' => (float) Order::whereIn('status', $pendingStatuses)->sum('total_amount'),
+            'placedValue' => (float) Order::whereBetween('order_date', [$month, $end])->sum('total_amount'),
+            'monthRevenue' => (float) Order::revenue()->deliveredBetween($month, $end)->sum('total_amount'),
+            'cancelledValue' => (float) Order::whereIn('status', [Order::CANCELLED, Order::RETURNED_TO_SHOP, Order::REFUNDED])->whereBetween('order_date', [$month, $end])->sum('total_amount'),
         ]);
     }
 

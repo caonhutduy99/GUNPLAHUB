@@ -1195,3 +1195,159 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
     .card { border-color: #ccc !important; }
     .card::before { display: none; }
 }
+
+/* Giao diện cửa hàng: giữ vạch nhấn cho tiêu đề, cảnh báo và lựa chọn;
+   bỏ vạch trang trí lặp lại trên thẻ, danh mục và banner. */
+.gh-storefront .card::before,
+.gh-storefront .modal-content::before,
+.gh-storefront .gh-panel::before,
+.gh-storefront .gh-hero-banner::before,
+.gh-storefront .gh-banner::before { display: none; }
+.gh-storefront .grade-chip { border-left: 1px solid #2c303a; }
+.gh-storefront .kind-chip { border-left: 1px solid var(--gh-line-strong); }
+.gh-storefront .grade-chip:hover,
+.gh-storefront .kind-chip:hover { border-left-color: var(--gh-accent); }
+.gh-storefront .shop-sort-toolbar { border-left: 1px solid var(--gh-line) !important; }
+.gh-storefront .gh-foot-title,
+.gh-storefront .gh-subtitle,
+.gh-storefront .mega-sub h6 { border-left: 0; padding-left: 0; }
+
+/* Quản trị: chỉ giữ vạch trên thẻ có cảnh báo rõ ràng. */
+.gh-admin-pages .card:not(.bar-warning):not(.bar-danger)::before,
+.gh-admin-pages .modal-content::before,
+.gh-admin-pages .gh-panel::before { display: none; }
+
+/* Ảnh danh mục hiển thị trực tiếp, giữ nguyên tỷ lệ. */
+.gh-category-tiles {
+    flex: 1 0 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 150px));
+    align-items: start;
+    gap: 12px;
+}
+.gh-category-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    color: var(--gh-ink);
+    text-decoration: none;
+}
+.gh-category-tile:hover { color: var(--gh-accent); }
+.gh-category-tile:focus-visible { outline: 3px solid var(--gh-accent); outline-offset: 3px; }
+.gh-category-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 300 / 170;
+}
+.gh-category-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gh-category-label { font-size: .9rem; font-weight: 600; line-height: 1.2; text-align: center; }
+
+/* Nút liên hệ nhanh. */
+.float-btn.float-top { background: #e87513; border-color: #e87513; color: #fff; }
+.float-btn.float-top:hover { background: #bf5909; border-color: #bf5909; color: #fff; }
+.float-btn.float-phone { background: #16863f; border-color: #16863f; color: #fff; }
+.float-btn.float-phone:hover { background: #106b31; border-color: #106b31; color: #fff; }
+.float-btn.zalo { background: #fff; border-color: #d4deeb; }
+.float-btn.zalo:hover { background: #eaf3ff; border-color: #0068ff; }
+.float-btn.zalo img { width: 30px; height: 30px; object-fit: contain; }
+
+/* Roslyn's Blue (49BB 51/186) cho chế độ sáng. */
+[data-bs-theme="light"] .gh-navbar,
+[data-bs-theme="light"] .gh-footer { background-color: #a7bedc; border-color: #8da9ca; }
+[data-bs-theme="light"] .gh-footer,
+[data-bs-theme="light"] .gh-footer a { color: #172a46; }
+[data-bs-theme="light"] .gh-footer .text-muted { color: #2d4667 !important; }
+[data-bs-theme="light"] .gh-footer a:hover { color: #113ca8; }
+[data-bs-theme="light"] .gh-footer .border-top { border-color: #8da9ca !important; }
+
+/* Dải cam kết dễ đọc hơn trên mọi kích thước màn hình. */
+.gh-commitments { padding: .7rem 1rem; gap: .6rem 2rem; }
+.commit-badge { font-size: 1rem; gap: .55rem; }
+.commit-badge .gh-icon { font-size: 1.15rem; }
+@media (max-width: 575.98px) {
+    .gh-commitments { justify-content: flex-start !important; }
+    .commit-badge { font-size: .9rem; }
+}
+
+/* Xem nhanh ở giữa ảnh; thao tác mua nằm trong hộp xem nhanh. */
+.product-hover-overlay { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); }
+.card-product:hover .product-hover-overlay,
+.card-product:focus-within .product-hover-overlay { transform: translate(-50%, -50%); }
+.product-hover-overlay .btn-quick-view { width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; color: #111827; box-shadow: 0 3px 14px rgba(0, 0, 0, .18); }
+.product-hover-overlay .btn-quick-view:hover { background: #f0f4ff; color: #1745c7; }
+.product-hover-overlay .btn-quick-view:focus-visible { outline: 3px solid #1745c7; outline-offset: 3px; }
+@media (hover: none) { .product-hover-overlay { transform: translate(-50%, -50%); } }
+
+/* Thêm vào giỏ xuất hiện trên ảnh khi tương tác với sản phẩm. */
+.product-card-cart { position: absolute; right: .65rem; bottom: .65rem; z-index: 3; margin: 0; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.card-product:hover .product-card-cart, .card-product:focus-within .product-card-cart { opacity: 1; pointer-events: auto; }
+.product-card-cart-button { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .8rem; border: 0; border-radius: 999px; background: #d90000; color: #fff; font-weight: 700; cursor: pointer; }
+.product-card-cart-button:hover { background: #ac0000; }
+.product-card-cart-button:focus-visible { outline: 3px solid #1745c7; outline-offset: 3px; }
+@media (hover: none) { .product-card-cart { opacity: 1; pointer-events: auto; } }
+
+/* Nút yêu thích màu hồng, đậm hơn khi đã thêm. */
+.btn.wishlist-button { color: #a31950; background: #ffe5ef; border: 1px solid #eaa2bd; }
+.btn.wishlist-button:hover, .btn.wishlist-button:focus-visible { color: #fff; background: #b51d5b; border-color: #b51d5b; }
+.btn.wishlist-button.is-active { color: #fff; background: #b51d5b; border-color: #b51d5b; }
+.btn.wishlist-button.is-active:hover { background: #921448; border-color: #921448; }
+
+/* Kích thước nội dung footer. */
+.gh-footer { font-size: 1.0925rem; }
+.gh-footer .gh-brand { font-size: 1.311rem; }
+.gh-footer .gh-logo { width: 43.7px; height: 43.7px; }
+.gh-footer .gh-foot-title { font-size: .983rem; }
+.gh-footer .pay-logo { width: 100.7px; height: 48.45px; }
+
+/* Navbar và dải danh mục/cam kết cùng ẩn khi cuộn xuống. */
+.gh-site-header { z-index: 1030; transition: transform .22s ease; }
+.gh-site-header.is-hidden { transform: translateY(-100%); }
+.gh-commitments { padding: .55rem 0; }
+.gh-commitments-inner { display: flex; align-items: center; gap: 1.5rem; }
+.gh-commitments-list { display: flex; flex: 1; justify-content: center; align-items: center; flex-wrap: wrap; gap: .55rem 2rem; }
+.gh-commitments .mega-wrap { flex: 0 0 auto; }
+.gh-commitments .mega-panel::before { content: ''; position: absolute; left: 0; right: 0; height: 8px; bottom: 100%; }
+@media (max-width: 991.98px) {
+    .gh-commitments-inner { align-items: flex-start; flex-wrap: wrap; gap: .65rem; }
+    .gh-commitments-list { justify-content: flex-start; }
+}
+@media (max-width: 575.98px) {
+    .gh-commitments-list { flex: 1 0 100%; gap: .4rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .gh-site-header { transition: none; } }
+
+/* Tiêu đề chính khu vực quản trị theo trang quản lý sản phẩm. */
+.gh-admin-pages .gh-admin-main > h3,
+.gh-admin-pages .gh-admin-main > div > h3 {
+    border-left: var(--gh-bar) solid var(--gh-accent);
+    padding-left: .75rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* Nhận diện thương hiệu. */
+.gh-navbar .gh-logo { width: 46px; height: 46px; }
+.gh-footer .gh-logo { width: 48px; height: 48px; }
+.gh-auth-brand::before { display: none; }
+
+/* Blue Wedding đậm hơn cho navbar và footer ở giao diện tối. */
+[data-bs-theme="dark"] .gh-navbar,
+[data-bs-theme="dark"] .gh-footer { background-color: #123a60; border-color: #315a7c; }
+[data-bs-theme="dark"] .gh-navbar .gh-brand,
+[data-bs-theme="dark"] .gh-navbar .gh-nav-link,
+[data-bs-theme="dark"] .gh-footer,
+[data-bs-theme="dark"] .gh-footer .gh-brand,
+[data-bs-theme="dark"] .gh-footer a,
+[data-bs-theme="dark"] .gh-footer .gh-foot-title { color: #fff !important; }
+[data-bs-theme="dark"] .gh-footer .text-muted,
+[data-bs-theme="dark"] .gh-navbar .gh-brand-sub { color: #e2edf8 !important; }
+[data-bs-theme="dark"] .gh-navbar .gh-nav-link:hover { background-color: #0b2c4d; color: #fff !important; }
+[data-bs-theme="dark"] .gh-navbar .gh-nav-link.active::before { background-color: #fff; }
+[data-bs-theme="dark"] .gh-footer a:hover { color: #d4e8ff !important; text-decoration: underline; }
+[data-bs-theme="dark"] .gh-footer .text-accent { color: #d4e8ff !important; }
+[data-bs-theme="dark"] .gh-footer .border-top { border-color: #7094b3 !important; }

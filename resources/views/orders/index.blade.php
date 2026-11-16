@@ -6,7 +6,7 @@
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
     <div>
         <h4 class="fw-bold mb-1" style="letter-spacing: -0.01em;">
-            <x-icon name="package-open" class="text-accent me-2" />Đơn hàng của tôi
+            <x-icon name="truck" class="text-accent me-2" />Đơn hàng của tôi
         </h4>
         <p class="text-muted small mb-0">Theo dõi trạng thái xử lý, vận chuyển và lịch sử mua sắm.</p>
     </div>

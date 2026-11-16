@@ -23,7 +23,7 @@ class ShopController extends Controller
             && ! auth()->user()->isAdmin()
             && $product->wishlistItems()->where('user_id', auth()->id())->exists();
 
-        $related = Product::with(['category', 'brand'])
+        $related = Product::with(['category', 'brand', 'images'])
             ->where('category_id', $product->category_id)
             ->where('sku', '!=', $product->sku)
             ->where('status', '!=', 'Ngừng kinh doanh')

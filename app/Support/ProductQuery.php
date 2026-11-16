@@ -43,7 +43,7 @@ class ProductQuery
     /** Dữ liệu dùng chung cho view danh sách sản phẩm */
     public static function listing(Request $request): array
     {
-        $query = Product::with(['category', 'brand']);
+        $query = Product::with(['category', 'brand', 'images']);
         self::applyFilters($query, $request);
         $sort = self::applySort($query, (string) $request->input('sort', 'newest'));
 

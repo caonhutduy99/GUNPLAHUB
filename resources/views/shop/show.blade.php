@@ -149,13 +149,13 @@
                             @auth
                                 <button type="submit" formaction="{{ route($isWishlisted ? 'wishlist.destroy' : 'wishlist.store', $product) }}"
                                         formmethod="POST"
-                                        class="btn btn-outline-secondary btn-lg rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0"
+                                        class="btn wishlist-button {{ $isWishlisted ? 'is-active' : '' }} btn-lg rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0"
                                         title="{{ $isWishlisted ? 'Bỏ thích' : 'Yêu thích' }}"
                                         style="width: 48px; height: 48px;">
                                     @if($isWishlisted)
                                         @method('DELETE')
                                     @endif
-                                    <x-icon name="heart" size="1.25rem" class="{{ $isWishlisted ? 'text-danger' : '' }}" />
+                                    <x-icon name="heart" size="1.25rem"  />
                                 </button>
                             @endauth
                         </div>

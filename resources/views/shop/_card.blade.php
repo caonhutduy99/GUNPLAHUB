@@ -5,6 +5,7 @@
     $inWishlist = $isCustomer && auth()->user()->wishlistItems()->where('product_sku', $product->sku)->exists();
     $outOfStock = $product->status === 'Hết hàng' || $product->stock_quantity <= 0;
     $lowStock = ! $outOfStock && $product->stock_quantity <= 5;
+    $galleryImages = $product->images->isNotEmpty() ? $product->images->map(fn ($image) => $image->url)->values()->all() : array_values(array_filter([$product->image_url]));
     $barClass = $outOfStock ? 'bar-muted' : ($lowStock ? 'bar-warning' : 'bar-accent');
 @endphp
 <div class="card h-100 card-product {{ $barClass }} d-flex flex-column overflow-hidden product-card-link"
@@ -41,18 +42,6 @@
 
         {{-- Thao tác nhanh khi rê chuột vào thẻ --}}
         <div class="product-hover-overlay">
-            @unless($outOfStock)
-                @if($product->status === 'Còn hàng')
-                    <form method="POST" action="{{ route('cart.add') }}" class="d-inline">
-                        @csrf
-                        <input type="hidden" name="sku" value="{{ $product->sku }}">
-                        <input type="hidden" name="quantity" value="1">
-                        <button type="submit" class="btn-hover-action" title="Thêm vào giỏ hàng" aria-label="Thêm vào giỏ hàng">
-                            <x-icon name="shopping-cart" size="1.1rem" />
-                        </button>
-                    </form>
-                @endif
-            @endunless
             <button type="button"
                     class="btn-hover-action btn-quick-view"
                     data-bs-toggle="modal"
@@ -60,8 +49,8 @@
                     data-sku="{{ $product->sku }}"
                     data-name="{{ $product->name }}"
                     data-price="{{ \App\Support\Money::format($product->price) }}"
-                    data-image="{{ $product->image_url ?? '' }}"
-                    data-brand="{{ $product->brand?->name ?? 'BANDAI' }}"
+                    data-images="{{ json_encode($galleryImages, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+                    data-brand="{{ $product->brand?->name ?? '' }}"
                     data-grade="{{ $product->grade ?: $product->category->short_name }}"
                     data-scale="{{ $product->scale ?? '' }}"
                     data-series="{{ $product->series ?? '' }}"
@@ -69,9 +58,19 @@
                     data-stock="{{ $product->stock_quantity }}"
                     data-detail-url="{{ route('products.show', $product) }}"
                     title="Xem nhanh" aria-label="Xem nhanh">
-                <x-icon name="eye" size="1.1rem" />
+                <x-icon name="search" size="1.35rem" />
             </button>
         </div>
+        @if(! $outOfStock && $product->status === 'Còn hàng')
+            <form method="POST" action="{{ route('cart.add') }}" class="product-card-cart">
+                @csrf
+                <input type="hidden" name="sku" value="{{ $product->sku }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="product-card-cart-button" aria-label="Thêm {{ $product->name }} vào giỏ hàng">
+                    <span>Thêm vào giỏ</span><x-icon name="shopping-cart" size="1.1rem" />
+                </button>
+            </form>
+        @endif
     </div>
 
     {{-- Thông tin --}}
@@ -93,10 +92,10 @@
                     @if($inWishlist)
                         @method('DELETE')
                     @endif
-                    <button type="submit" class="btn btn-sm btn-outline-secondary p-0 d-flex align-items-center justify-content-center"
+                    <button type="submit" class="btn btn-sm wishlist-button {{ $inWishlist ? 'is-active' : '' }} p-0 d-flex align-items-center justify-content-center"
                             style="width: 32px; height: 32px;"
                             title="{{ $inWishlist ? 'Bỏ thích' : 'Yêu thích' }}" aria-label="Yêu thích">
-                        <x-icon name="heart" size="0.9rem" class="{{ $inWishlist ? 'text-danger' : '' }}" />
+                        <x-icon name="heart" size="0.9rem"  />
                     </button>
                 </form>
             @endif

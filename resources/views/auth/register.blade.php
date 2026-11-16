@@ -8,8 +8,8 @@
         <div class="card shadow-sm border" style="border-radius: var(--gh-radius);">
             <div class="card-body p-4 p-md-5">
                 <div class="text-center mb-4">
-                    <span class="gh-brand mb-2 d-inline-flex" style="font-size: 1.5rem;">
-                        <strong>Gunpla</strong>Hub
+                    <span class="gh-brand gh-auth-brand mb-2 d-inline-flex" style="font-size: 1.5rem;">
+                        <span><strong>Gunpla</strong>Hub</span>
                     </span>
                     <h5 class="fw-bold mb-1">Tạo tài khoản thành viên</h5>
                     <p class="text-muted small mb-0">Nhận ưu đãi độc quyền, tích điểm và theo dõi đơn hàng tiện lợi</p>

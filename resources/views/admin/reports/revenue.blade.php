@@ -20,6 +20,17 @@
     <li class="nav-item"><a class="nav-link" href="{{ route('admin.reports.inventory') }}">Tồn kho</a></li>
 </ul>
 
+<div class="card shadow-sm mb-4"><div class="card-body">
+    <h5 class="fw-semibold">Giá trị đơn hàng</h5>
+    <p class="text-muted small">Đơn đang chờ tính trên tất cả các đơn chưa hoàn tất. Các giá trị còn lại tính trong tháng hiện tại, không phụ thuộc bộ lọc bên dưới.</p>
+    <div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="small text-muted">Đang chờ xử lý / giao</div><strong>{{ \App\Support\Money::format($pendingValue) }}</strong></div>
+        <div class="col-6 col-lg-3"><div class="small text-muted">Đã đặt tháng này</div><strong>{{ \App\Support\Money::format($placedValue) }}</strong></div>
+        <div class="col-6 col-lg-3"><div class="small text-muted">Doanh thu tháng này · theo ngày giao</div><strong>{{ \App\Support\Money::format($monthRevenue) }}</strong></div>
+        <div class="col-6 col-lg-3"><div class="small text-muted">Đơn hủy / hoàn đặt trong tháng</div><strong>{{ \App\Support\Money::format($cancelledValue) }}</strong></div>
+    </div>
+</div></div>
+
 <form method="GET" action="{{ route('admin.reports.revenue') }}" class="row g-2 mb-3 no-print">
     <div class="col-md-3">
         <select name="period" class="form-select">

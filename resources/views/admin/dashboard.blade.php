@@ -1,202 +1,39 @@
 @extends('layouts.app')
-
-@section('title', 'Bảng điều khiển Quản trị - GunplaHub')
-
+@section('title', 'Tổng quan quản trị - GunplaHub')
 @section('content')
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-    <div>
-        <h3 class="fw-bold mb-1" style="letter-spacing: -0.02em;">
-            <x-icon name="layout-grid" class="text-accent me-2" />Quản trị cửa hàng 
-        </h3>
-        <p class="text-muted small mb-0">Tổng quan tình hình kinh doanh và các tác vụ vận hành cửa hàng.</p>
+<style>
+.gh-dash{--dash-line:var(--gh-border, #dce3ef);--dash-muted:var(--bs-secondary-color);--dash-blue:#719bff}.gh-dash a{text-decoration:none}.dash-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:1rem}.dash-eyebrow{font-size:.7rem;letter-spacing:.16em;font-weight:800;color:var(--dash-blue);text-transform:uppercase}.dash-head h1{font-size:1.35rem;font-weight:700;letter-spacing:normal;margin:0}.dash-sub{color:var(--dash-muted);margin:0}.dash-date{color:var(--dash-muted);font-size:.84rem;white-space:nowrap}.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.dash-card{background:var(--bs-body-bg);border:1px solid var(--dash-line);border-radius:14px;padding:20px;min-width:0}.dash-stat{background:var(--bs-tertiary-bg);position:relative;overflow:hidden}.dash-stat:after{content:'';position:absolute;right:-25px;top:-45px;width:120px;height:120px;border-radius:50%;background:var(--dash-blue);opacity:.06}.dash-label{color:var(--dash-muted);font-size:.78rem;font-weight:700}.dash-number{font-size:clamp(1.45rem,2.2vw,2rem);font-weight:800;letter-spacing:-.04em;margin:12px 0 5px}.dash-note{font-size:.77rem;color:var(--dash-muted)}.dash-icon{float:right;color:var(--dash-blue);background:rgba(113,155,255,.12);border-radius:10px;padding:9px}.dash-main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:16px;margin-top:16px}.dash-chart-card{grid-column:1 / -1}.dash-section-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:20px}.dash-section-head h2{font-size:1rem;font-weight:800;margin:0 0 5px}.dash-section-head p{font-size:.78rem;color:var(--dash-muted);margin:0}.dash-link{font-size:.78rem;font-weight:700;color:var(--dash-blue);white-space:nowrap}.dash-chart{height:220px;display:flex;align-items:end;gap:clamp(4px,1vw,12px);border-bottom:1px solid var(--dash-line);background:repeating-linear-gradient(to top,transparent 0,transparent 54px,var(--dash-line) 55px,transparent 56px)}.dash-column{height:100%;flex:1;display:flex;align-items:end;justify-content:center;position:relative}.dash-bar{width:100%;max-width:30px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#8cb2ff,#547de5);min-height:2px}.dash-chart-labels{display:flex;justify-content:space-between;color:var(--dash-muted);font-size:.7rem;margin-top:9px}.dash-empty{text-align:center;color:var(--dash-muted);font-size:.82rem;padding:18px 0}.dash-status{display:flex;align-items:center;gap:10px;margin:15px 0}.dash-dot{height:8px;width:8px;border-radius:50%;background:#719bff;flex:none}.dash-status-label{font-size:.82rem;flex:1}.dash-progress{height:5px;border-radius:5px;background:var(--bs-tertiary-bg);overflow:hidden;flex:1}.dash-progress span{display:block;height:100%;background:#719bff;border-radius:5px}.dash-status strong{font-size:.8rem}.dash-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--dash-line)}.dash-row:first-of-type{border-top:0}.dash-row-main{min-width:0;flex:1}.dash-row-title{font-size:.83rem;font-weight:700;color:var(--bs-body-color);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dash-row-meta{font-size:.72rem;color:var(--dash-muted);margin-top:3px}.dash-row-end{text-align:right;white-space:nowrap;font-size:.8rem;font-weight:700}.dash-tag{font-size:.7rem;font-weight:700;color:#eaa353;background:rgba(234,163,83,.12);padding:4px 8px;border-radius:20px}.dash-tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.dash-task{background:var(--bs-tertiary-bg);border:1px solid var(--dash-line);border-radius:10px;padding:14px}.dash-task strong{display:block;font-size:1.15rem}.dash-task span{display:block;color:var(--dash-muted);font-size:.76rem;margin:4px 0 10px}.dash-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.dash-value{padding:12px;background:var(--bs-tertiary-bg);border-radius:9px}.dash-value strong{display:block;margin-top:5px}.dash-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.dash-action{border:1px solid var(--dash-line);border-radius:10px;padding:10px 14px;color:var(--bs-body-color);font-size:.8rem;font-weight:700;background:var(--bs-tertiary-bg)}.dash-action:hover{border-color:var(--dash-blue);color:var(--dash-blue)}@media(max-width:900px){.dash-chart-card{grid-column:auto}.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-main{grid-template-columns:1fr}}@media(max-width:540px){.dash-head{align-items:start;flex-direction:column}.dash-card{padding:16px}.dash-grid{gap:10px}.dash-number{font-size:1.35rem}.dash-chart{height:170px}}
+</style>
+<div class="gh-dash">
+    <div class="dash-head"><div><h1>Quản trị cửa hàng</h1></div><div class="dash-date"><x-icon name="calendar" class="me-1" /> {{ now()->format('d/m/Y · H:i') }}</div></div>
+    <div class="dash-grid">
+        <div class="dash-card dash-stat"><span class="dash-icon"><x-icon name="circle-dollar-sign" /></span><div class="dash-label">DOANH THU HÔM NAY</div><div class="dash-number">{{ \App\Support\Money::format($revenueToday) }}</div><div class="dash-note">Theo ngày giao thành công</div></div>
+        <a href="{{ route('admin.reports.revenue') }}" class="dash-card dash-stat text-body"><span class="dash-icon"><x-icon name="calendar" /></span><div class="dash-label">DOANH THU THÁNG NÀY</div><div class="dash-number">{{ \App\Support\Money::format($revenueMonth) }}</div><div class="dash-note">@if($previousRevenue > 0) {{ sprintf('%+.1f', ($revenueMonth - $previousRevenue) / $previousRevenue * 100) }}% so với tháng trước @else Tháng trước: {{ \App\Support\Money::format($previousRevenue) }} @endif</div></a>
+        <a href="{{ route('admin.orders.index') }}" class="dash-card dash-stat text-body"><span class="dash-icon"><x-icon name="receipt" /></span><div class="dash-label">ĐƠN CẦN XỬ LÝ</div><div class="dash-number">{{ number_format($pendingCount) }}</div><div class="dash-note">Xác nhận, hủy hoặc trả hàng →</div></a>
+        <a href="{{ route('admin.reports.inventory') }}" class="dash-card dash-stat text-body"><span class="dash-icon"><x-icon name="package-open" /></span><div class="dash-label">SẢN PHẨM SẮP HẾT</div><div class="dash-number">{{ number_format($lowStockCount) }}</div><div class="dash-note">Tồn kho ≤ 5 · Chưa có lịch sử so sánh</div></a>
     </div>
-    <div class="d-flex align-items-center gap-2">
-        <span class="badge bg-body-tertiary text-muted border px-3 py-2 small">
-            <x-icon name="calendar" class="me-1" />{{ now()->format('d/m/Y - H:i') }}
-        </span>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="{{ route('home') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3" target="_blank">
-                <x-icon name="house" class="me-1" />Xem trang chủ
-            </a>
-            <a href="{{ route('products.index') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3" target="_blank">
-                <x-icon name="move-right" class="me-1" />Xem cửa hàng
-            </a>
-        </div>
+    <section class="dash-card" style="margin-top:16px"><div class="dash-section-head"><div><h2>Việc cần xử lý ngay</h2><p>Ưu tiên các công việc đang chờ trong cửa hàng</p></div></div><div class="dash-tasks">
+        <div class="dash-task"><strong>{{ $pendingConfirm }}</strong><span>Đơn chờ xác nhận</span><a class="dash-link" href="{{ route('admin.orders.index', ['status' => \App\Models\Order::PENDING]) }}">Xử lý ngay →</a></div>
+        <div class="dash-task"><strong>{{ $pendingReturn }}</strong><span>Đơn chờ duyệt trả hàng</span><a class="dash-link" href="{{ route('admin.orders.index', ['status' => \App\Models\Order::RETURN_PENDING]) }}">Xử lý ngay →</a></div>
+        <div class="dash-task"><strong>{{ $pendingCancel }}</strong><span>Đơn chờ duyệt hủy</span><a class="dash-link" href="{{ route('admin.orders.index', ['status' => \App\Models\Order::CANCEL_PENDING]) }}">Xử lý ngay →</a></div>
+        <div class="dash-task"><strong>{{ $messageCount }}</strong><span>Tổng tin nhắn · chưa theo dõi đã đọc</span><a class="dash-link" href="{{ route('admin.contacts.index') }}">Xem tin nhắn →</a></div>
+        <div class="dash-task"><strong>{{ $failedDelivery }}</strong><span>Đơn giao thất bại</span><a class="dash-link" href="{{ route('admin.orders.index', ['status' => \App\Models\Order::DELIVERY_FAILED]) }}">Xử lý ngay →</a></div>
+    </div><div class="dash-note" style="margin-top:16px">Tình trạng đơn: @forelse($statusCounts as $status)<a href="{{ route('admin.orders.index', ['status' => $status->status]) }}">{{ $status->status }}: {{ $status->total }}</a>@if(!$loop->last) · @endif @empty Chưa có đơn hàng. @endforelse</div></section>
+    <div class="dash-main">
+        <section class="dash-card dash-chart-card"><div class="dash-section-head"><div><h2>{{ $revenueSeries->max('value') > 0 ? 'Doanh thu 14 ngày qua' : 'Số đơn đặt trong 14 ngày qua' }}</h2><p>{{ $revenueSeries->max('value') > 0 ? 'Đơn đã giao và chưa hoàn tiền xong' : 'Theo dõi số lượng đơn hàng mới' }}</p></div><a class="dash-link" href="{{ route('admin.reports.revenue') }}">Báo cáo chi tiết →</a></div>
+            @php $showOrders = !$revenueSeries->max('value'); $maxRevenue = $revenueSeries->max($showOrders ? 'orders' : 'value'); @endphp
+            <div class="dash-chart" role="img" aria-label="{{ $showOrders ? 'Biểu đồ số đơn đặt' : 'Biểu đồ doanh thu' }} trong 14 ngày gần đây">
+                @foreach($revenueSeries as $point)<div class="dash-column" title="{{ $point['label'] }}: {{ $showOrders ? $point['orders'].' đơn' : \App\Support\Money::format($point['value']) }}"><div class="dash-bar" style="height: {{ $maxRevenue > 0 ? max(1, ($showOrders ? $point['orders'] : $point['value']) / $maxRevenue * 100) : 1 }}%"></div></div>@endforeach
+            </div><div class="dash-chart-labels"><span>{{ $revenueSeries->first()['label'] }}</span><span>{{ $revenueSeries[6]['label'] }}</span><span>{{ $revenueSeries->last()['label'] }}</span></div>
+            <div class="dash-note" style="margin-top:14px">{{ $periodOrders }} đơn đã đặt trong 14 ngày</div>
+        </section>
+        <section class="dash-card"><div class="dash-section-head"><div><h2>Đơn hàng gần đây</h2><p>Những đơn hàng mới nhất của cửa hàng</p></div><a class="dash-link" href="{{ route('admin.orders.index') }}">Quản lý đơn →</a></div>
+            @forelse($recentOrders as $order)<a class="dash-row" href="{{ route('admin.orders.show', $order) }}"><div class="dash-row-main"><div class="dash-row-title">#{{ $order->id }} · {{ $order->receiver_name }}</div><div class="dash-row-meta">{{ $order->order_date?->format('d/m/Y H:i') }} · {{ $order->status }}</div></div><div class="dash-row-end text-body">{{ \App\Support\Money::format($order->total_amount) }}</div></a>@empty<div class="dash-empty">Chưa có đơn hàng nào.</div>@endforelse
+        </section>
+        <section class="dash-card"><div class="dash-section-head"><div><h2>Cảnh báo tồn kho</h2><p>{{ $zeroStock }} sản phẩm hết hàng · Tồn kho thấp nhất: {{ $lowestStock === null ? '—' : $lowestStock }}</p></div><a class="dash-link" href="{{ route('admin.reports.inventory') }}">Xem tồn kho →</a></div>
+            <div class="dash-note">Top 5 sản phẩm cần nhập · tồn kho từ 5 trở xuống</div>@forelse($lowStockProducts as $product)<a class="dash-row" href="{{ route('admin.products.edit', $product) }}"><div class="dash-row-main"><div class="dash-row-title">{{ $product->name }}</div><div class="dash-row-meta">{{ $product->sku }}</div></div><span class="dash-tag">Còn {{ $product->stock_quantity }}</span></a>@empty<div class="dash-empty">Không có sản phẩm sắp hết hàng.</div>@endforelse
+        </section>
     </div>
-</div>
-
-{{-- Các chỉ số tổng quan (Stat Cards) --}}
-<div class="row g-3 mb-4">
-    {{-- Khối Thống kê Doanh thu --}}
-<div class="row g-3 mb-4">
-    <div class="col-md-6">
-        <div class="card shadow-sm border p-4" style="border-radius: var(--gh-radius);">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="small fw-bold text-uppercase text-muted" style="letter-spacing: 0.05em;">Doanh thu hôm nay</span>
-                <span class="badge bg-success-subtle text-success border border-success-subtle"><x-icon name="calendar" class="me-1" />Hôm nay</span>
-            </div>
-            <div class="fs-2 fw-bold text-accent mb-1" style="letter-spacing: -0.02em;">
-                {{ \App\Support\Money::format($revenueToday) }}
-            </div>
-            <div class="text-muted small">Doanh số thu từ các đơn hoàn tất và đang giao trong ngày.</div>
-        </div>
-    </div>
-
-    <div class="col-md-6">
-        <a href="{{ route('admin.reports.revenue') }}" class="text-decoration-none">
-            <div class="card shadow-sm border p-4 h-100" style="border-radius: var(--gh-radius);">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                    <span class="small fw-bold text-uppercase text-muted" style="letter-spacing: 0.05em;">Doanh thu tháng này</span>
-                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle"><x-icon name="circle-dollar-sign" class="me-1" />Xem báo cáo</span>
-                </div>
-                <div class="fs-2 fw-bold text-body mb-1" style="letter-spacing: -0.02em;">
-                    {{ \App\Support\Money::format($revenueMonth) }}
-                </div>
-                <div class="text-muted small">Nhấn để xem phân tích biểu đồ doanh số và xuất file Excel/CSV.</div>
-            </div>
-        </a>
-    </div>
-</div>
-    
-{{-- Đơn cần xử lý --}}
-    <div class="col-6 col-lg-3">
-        <a href="{{ route('admin.orders.index') }}" class="text-decoration-none">
-            <div class="card h-100 shadow-sm border p-3 {{ $pendingCount > 0 ? 'bar-danger' : '' }}" style="border-radius: var(--gh-radius);">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="small fw-bold text-uppercase {{ $pendingCount > 0 ? 'text-danger' : 'text-muted' }}" style="letter-spacing: 0.05em; font-size: 0.72rem;">Đơn cần duyệt</span>
-                    <div class="rounded-circle d-flex align-items-center justify-content-center {{ $pendingCount > 0 ? 'bg-danger' : 'bg-body-secondary text-muted' }}" style="width: 36px; height: 36px;">
-                        <x-icon name="triangle-alert" />
-                    </div>
-                </div>
-                <div class="display-6 fw-bold mb-1 {{ $pendingCount > 0 ? 'text-danger' : 'text-body' }}" style="font-size: 2rem;">
-                    {{ number_format($pendingCount) }}
-                </div>
-                <div class="small {{ $pendingCount > 0 ? 'text-danger fw-semibold' : 'text-muted' }}">
-                    {{ $pendingCount > 0 ? 'Cần xử lý ngay →' : 'Đã xử lý hết' }}
-                </div>
-            </div>
-        </a>
-    </div>
-
-    {{-- Sản phẩm --}}
-    <div class="col-6 col-lg-3">
-        <div class="card h-100 shadow-sm border p-3" style="border-radius: var(--gh-radius);">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="small text-muted fw-bold text-uppercase" style="letter-spacing: 0.05em; font-size: 0.72rem;">Sản phẩm</span>
-                <div class="rounded-circle d-flex align-items-center justify-content-center bg-info-subtle text-info-emphasis" style="width: 36px; height: 36px;">
-                    <x-icon name="package-open" />
-                </div>
-            </div>
-            <div class="display-6 fw-bold mb-1" style="font-size: 2rem;">{{ number_format($productCount) }}</div>
-            <div class="small text-muted">Mô hình & phụ kiện</div>
-        </div>
-    </div>
-
-    {{-- Khách hàng --}}
-    <div class="col-6 col-lg-3">
-        <div class="card h-100 shadow-sm border p-3" style="border-radius: var(--gh-radius);">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="small text-muted fw-bold text-uppercase" style="letter-spacing: 0.05em; font-size: 0.72rem;">Khách hàng</span>
-                <div class="rounded-circle d-flex align-items-center justify-content-center bg-primary-subtle text-primary" style="width: 36px; height: 36px;">
-                    <x-icon name="user-round" />
-                </div>
-            </div>
-            <div class="display-6 fw-bold mb-1" style="font-size: 2rem;">{{ number_format($userCount) }}</div>
-            <div class="small text-muted">Tài khoản đăng ký</div>
-        </div>
-    </div>
-
-    {{-- Tổng số Đơn hàng --}}
-    <div class="col-6 col-lg-3">
-        <div class="card h-100 shadow-sm border p-3" style="border-radius: var(--gh-radius);">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="small text-muted fw-bold text-uppercase" style="letter-spacing: 0.05em; font-size: 0.72rem;">Tổng đơn hàng</span>
-                <div class="rounded-circle d-flex align-items-center justify-content-center bg-success-subtle text-success" style="width: 36px; height: 36px;">
-                    <x-icon name="receipt" />
-                </div>
-            </div>
-            <div class="display-6 fw-bold mb-1" style="font-size: 2rem;">{{ number_format($orderCount) }}</div>
-            <div class="small text-muted">Đơn đã ghi nhận</div>
-        </div>
-    </div>
-</div>
-
-
-{{-- Các lối tắt quản trị (Quick Actions) --}}
-<div class="card shadow-sm border mb-4" style="border-radius: var(--gh-radius);">
-    <div class="card-header bg-transparent py-3 border-bottom d-flex align-items-center justify-content-between" style="border-color: var(--gh-border) !important;">
-        <h5 class="fw-bold mb-0" style="font-size: 1.05rem;">
-            <x-icon name="layout-grid" class="text-accent me-2" />Lối tắt thao tác nhanh
-        </h5>
-        <span class="text-muted small">Chọn phân hệ bạn muốn quản lý</span>
-    </div>
-
-    <div class="card-body p-4">
-        <div class="row g-3">
-            <div class="col-md-3 col-sm-6">
-                <a href="{{ route('admin.orders.index') }}" class="btn btn-outline-dark w-100 py-3 d-flex flex-column align-items-center gap-2 rounded-3 text-decoration-none">
-                    <x-icon name="receipt" size="1.875rem" class="text-accent" />
-                    <span class="fw-semibold">Quản lý Đơn hàng</span>
-                    <small class="text-muted" style="font-size: 0.75rem;">Xác nhận, giao hàng, đổi trả</small>
-                </a>
-            </div>
-
-            <div class="col-md-3 col-sm-6">
-                <a href="{{ route('admin.products.index') }}" class="btn btn-outline-dark w-100 py-3 d-flex flex-column align-items-center gap-2 rounded-3 text-decoration-none">
-                    <x-icon name="package-open" size="1.875rem" class="text-primary" />
-                    <span class="fw-semibold">Quản lý Sản phẩm</span>
-                    <small class="text-muted" style="font-size: 0.75rem;">Thêm mới, sửa giá, kho hàng</small>
-                </a>
-            </div>
-
-            <div class="col-md-3 col-sm-6">
-                <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-dark w-100 py-3 d-flex flex-column align-items-center gap-2 rounded-3 text-decoration-none">
-                    <x-icon name="tag" size="1.875rem" class="text-success" />
-                    <span class="fw-semibold">Danh mục & Grade</span>
-                    <small class="text-muted" style="font-size: 0.75rem;">HG, RG, MG, PG, Phụ kiện</small>
-                </a>
-            </div>
-
-            <div class="col-md-3 col-sm-6">
-                <a href="{{ route('admin.brands.index') }}" class="btn btn-outline-dark w-100 py-3 d-flex flex-column align-items-center gap-2 rounded-3 text-decoration-none">
-                    <x-icon name="badge-check" size="1.875rem" class="text-warning" />
-                    <span class="fw-semibold">Thương hiệu</span>
-                    <small class="text-muted" style="font-size: 0.75rem;">Bandai, Kotobukiya, Daban</small>
-                </a>
-            </div>
-
-            <div class="col-md-3 col-sm-6">
-                <a href="{{ route('admin.vouchers.index') }}" class="btn btn-outline-dark w-100 py-3 d-flex flex-column align-items-center gap-2 rounded-3 text-decoration-none">
-                    <x-icon name="ticket" size="1.875rem" class="text-info" />
-                    <span class="fw-semibold">Mã giảm giá</span>
-                    <small class="text-muted" style="font-size: 0.75rem;">Tạo khuyến mãi & voucher</small>
-                </a>
-            </div>
-
-            <div class="col-md-3 col-sm-6">
-                <a href="{{ route('admin.customers.index') }}" class="btn btn-outline-dark w-100 py-3 d-flex flex-column align-items-center gap-2 rounded-3 text-decoration-none">
-                    <x-icon name="user-round" size="1.875rem" class="text-secondary" />
-                    <span class="fw-semibold">Khách hàng</span>
-                    <small class="text-muted" style="font-size: 0.75rem;">Danh sách & Blacklist</small>
-                </a>
-            </div>
-
-            <div class="col-md-3 col-sm-6">
-                <a href="{{ route('admin.reports.revenue') }}" class="btn btn-outline-dark w-100 py-3 d-flex flex-column align-items-center gap-2 rounded-3 text-decoration-none">
-                    <x-icon name="circle-dollar-sign" size="1.875rem" class="text-accent" />
-                    <span class="fw-semibold">Báo cáo Doanh thu</span>
-                    <small class="text-muted" style="font-size: 0.75rem;">Thống kê theo ngày & tháng</small>
-                </a>
-            </div>
-
-            <div class="col-md-3 col-sm-6">
-                <a href="{{ route('admin.audit.index') }}" class="btn btn-outline-dark w-100 py-3 d-flex flex-column align-items-center gap-2 rounded-3 text-decoration-none">
-                    <x-icon name="settings" size="1.875rem" class="text-body" />
-                    <span class="fw-semibold">Nhật ký Audit Log</span>
-                    <small class="text-muted" style="font-size: 0.75rem;">Lịch sử thao tác hệ thống</small>
-                </a>
-            </div>
-        </div>
-    </div>
+    <div class="dash-actions"><a class="dash-action" href="{{ route('admin.products.index') }}">Sản phẩm · {{ number_format($productCount) }} →</a><a class="dash-action" href="{{ route('admin.customers.index') }}">Khách hàng · {{ number_format($userCount) }} →</a><a class="dash-action" href="{{ route('admin.categories.index') }}">Danh mục →</a><a class="dash-action" href="{{ route('admin.vouchers.index') }}">Mã giảm giá →</a><a class="dash-action" href="{{ route('home') }}" target="_blank" rel="noopener">Xem trang chủ ↗</a><a class="dash-action" href="{{ route('products.index') }}" target="_blank" rel="noopener">Xem cửa hàng ↗</a></div>
 </div>
 @endsection

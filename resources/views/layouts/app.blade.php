@@ -34,10 +34,11 @@
     <link href="{{ asset('css/gunplahub.css') }}?v={{ filemtime(public_path('css/gunplahub.css')) }}" rel="stylesheet">
     @stack('styles')
 </head>
-<body class="d-flex flex-column min-vh-100 {{ $isAdmin ? 'gh-is-admin' : '' }}">
+<body class="d-flex flex-column min-vh-100 {{ $isAdmin ? 'gh-is-admin' : '' }} {{ request()->routeIs('admin.*') ? 'gh-admin-pages' : 'gh-storefront' }}">
 
 {{-- Thanh điều hướng --}}
-<nav class="navbar navbar-expand-lg gh-navbar sticky-top">
+<header class="gh-site-header sticky-top" id="siteHeader">
+<nav class="navbar navbar-expand-lg gh-navbar">
     <div class="{{ $isAdmin ? 'container-fluid px-3 px-lg-4' : 'container-fluid container-xl px-3' }}">
         @if($isAdmin)
             <button class="navbar-toggler d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Mở menu quản trị">
@@ -78,14 +79,18 @@
 
 @unless($isAdmin)
     {{-- Cam kết của cửa hàng --}}
-    <div class="gh-commitments d-flex flex-wrap justify-content-center align-items-center">
-        @foreach(config('shop.commitments') as $commitment)
-            <span class="commit-badge">
-                <x-icon name="{{ $commitment['icon'] }}" />{{ $commitment['text'] }}
-            </span>
-        @endforeach
+    <div class="gh-commitments">
+        <div class="container-fluid container-xl px-3 gh-commitments-inner">
+            @include('shop._category_menu')
+            <div class="gh-commitments-list">
+                @foreach(config('shop.commitments') as $commitment)
+                    <span class="commit-badge"><x-icon name="{{ $commitment['icon'] }}" />{{ $commitment['text'] }}</span>
+                @endforeach
+            </div>
+        </div>
     </div>
 @endunless
+</header>
 
 @if($isAdmin)
 <div class="gh-shell">
@@ -194,10 +199,10 @@
             <div class="col-lg-2 col-md-6">
                 <h6 class="gh-foot-title">Dòng mô hình</h6>
                 <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-                    <li><a href="{{ route('products.index', ['grade' => 'HG']) }}">High Grade (HG 1/144)</a></li>
-                    <li><a href="{{ route('products.index', ['grade' => 'RG']) }}">Real Grade (RG 1/144)</a></li>
-                    <li><a href="{{ route('products.index', ['grade' => 'MG']) }}">Master Grade (MG 1/100)</a></li>
-                    <li><a href="{{ route('products.index', ['grade' => 'PG']) }}">Perfect Grade (PG 1/60)</a></li>
+                    <li><a href="{{ route('products.index', ['grade' => 'HG']) }}">High Grade (1/144)</a></li>
+                    <li><a href="{{ route('products.index', ['grade' => 'RG']) }}">Real Grade (1/144)</a></li>
+                    <li><a href="{{ route('products.index', ['grade' => 'MG']) }}">Master Grade (1/100)</a></li>
+                    <li><a href="{{ route('products.index', ['grade' => 'PG']) }}">Perfect Grade (1/60)</a></li>
                 </ul>
             </div>
 
@@ -215,9 +220,9 @@
                 <h6 class="gh-foot-title">Phương thức thanh toán</h6>
                 <p class="text-muted small mb-3">Hỗ trợ đa dạng phương thức thanh toán an toàn, tiện lợi.</p>
                 <div class="d-flex flex-wrap gap-2">
-                    <span class="pay-logo" title="Thanh toán khi nhận hàng (COD)"><img src="{{ asset('logos/payments/cod.svg') }}" alt="Thanh toán khi nhận hàng (COD)"></span>
-                    <span class="pay-logo" title="VietQR"><img src="{{ asset('logos/payments/vietqr.svg') }}" alt="VietQR"></span>
-                    <span class="pay-logo" title="VNPay"><img src="{{ asset('logos/payments/vnpay.svg') }}" alt="VNPay"></span>
+                    <span class="pay-logo" title="Thanh toán khi nhận hàng (COD)"><img src="{{ asset('logos/payments/COD 2.jpg') }}" alt="Thanh toán khi nhận hàng (COD)"></span>
+                    <span class="pay-logo" title="VietQR"><img src="{{ asset('logos/payments/VietQR_Logo.png') }}" alt="VietQR"></span>
+                    <span class="pay-logo" title="VNPay"><img src="{{ asset('logos/payments/VNPay logo.png') }}" alt="VNPay"></span>
                 </div>
             </div>
         </div>
@@ -231,14 +236,14 @@
 
 {{-- Nút nổi: về đầu trang, gọi điện, Zalo --}}
 <div class="position-fixed d-flex flex-column gap-2" style="right: 18px; bottom: 18px; z-index: 1040;">
-    <button type="button" id="backToTop" class="float-btn" style="display: none;" title="Về đầu trang" aria-label="Về đầu trang">
+    <button type="button" id="backToTop" class="float-btn float-top" style="display: none;" title="Về đầu trang" aria-label="Về đầu trang">
         <x-icon name="chevron-up" />
     </button>
     @unless($isAdmin)
-    <a href="tel:{{ $phoneDigits }}" class="float-btn" title="Gọi {{ $shopPhone }}" aria-label="Gọi điện thoại">
+    <a href="tel:{{ $phoneDigits }}" class="float-btn float-phone" title="Gọi {{ $shopPhone }}" aria-label="Gọi điện thoại">
         <x-icon name="phone" />
     </a>
-    <a href="https://zalo.me/{{ $phoneDigits }}" target="_blank" rel="noopener" class="float-btn zalo" title="Chat Zalo" aria-label="Chat Zalo">Zalo</a>
+    <a href="https://zalo.me/{{ $phoneDigits }}" target="_blank" rel="noopener" class="float-btn zalo" title="Chat Zalo" aria-label="Chat Zalo"><img src="{{ asset('logos/zalo.svg') }}" alt=""></a>
     @endunless
 </div>
 
@@ -246,21 +251,25 @@
 <div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header border-0 pb-0 d-flex justify-content-between align-items-center">
-                <span class="badge bg-body-secondary text-body fw-semibold px-2 py-1" id="qvBrand">BANDAI</span>
+            <div class="modal-header border-0 pb-0 d-flex justify-content-end align-items-center">
                 <button type="button" class="btn-close quick-view-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
             </div>
             <div class="modal-body p-4 pt-2">
                 <div class="row g-4 align-items-center">
                     <div class="col-md-5 text-center">
-                        <div class="border rounded-3 p-3 bg-white d-flex align-items-center justify-content-center" style="height: 290px;">
-                            <img id="qvImage" src="" alt="" class="img-fluid object-fit-contain" style="max-height: 270px; width: 100%;">
+                        <div class="border rounded-3 p-3 bg-white d-flex align-items-center justify-content-center position-relative" style="height: 290px;">
+                            <img id="qvImage" alt="" class="img-fluid object-fit-contain" style="max-height: 270px; width: 100%;">
+                            <span id="qvNoImage" class="text-secondary small" hidden>Chưa có hình ảnh sản phẩm</span>
+                            <button type="button" id="qvPrev" class="product-gallery-control rounded-circle position-absolute top-50 start-0 translate-middle-y ms-2" aria-label="Xem ảnh trước" hidden><x-icon name="chevron-left" /></button>
+                            <button type="button" id="qvNext" class="product-gallery-control rounded-circle position-absolute top-50 end-0 translate-middle-y me-2" aria-label="Xem ảnh tiếp theo" hidden><x-icon name="chevron-right" /></button>
                         </div>
+                        <div id="qvThumbnails" class="d-flex flex-wrap gap-2 mt-3 justify-content-center" aria-label="Ảnh sản phẩm"></div>
                     </div>
                     <div class="col-md-7">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <span class="badge bg-dark text-white fw-bold" id="qvGrade"></span>
                             <span class="badge bg-light text-secondary border fw-normal" id="qvScale"></span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle fw-semibold px-2 py-1" id="qvBrand"></span>
                             <span class="badge bg-secondary-subtle text-secondary" id="qvSeries"></span>
                         </div>
                         <h4 class="fw-bold mb-2" id="qvName" style="font-size: 1.25rem; line-height: 1.35;"></h4>
@@ -327,6 +336,27 @@
         });
         render();
 
+        // Ẩn cụm điều hướng khi cuộn xuống, hiện lại khi cuộn lên.
+        var header = document.getElementById('siteHeader');
+        var scrollAnchor = window.scrollY;
+        if (header && document.body.classList.contains('gh-storefront')) {
+            window.addEventListener('scroll', function () {
+                var current = Math.max(0, window.scrollY);
+                if (current < 40) {
+                    header.classList.remove('is-hidden');
+                    scrollAnchor = current;
+                } else if (Math.abs(current - scrollAnchor) >= 8) {
+                    if (current > scrollAnchor && current > header.offsetHeight && !header.contains(document.activeElement)) {
+                        header.classList.add('is-hidden');
+                    } else if (current < scrollAnchor) {
+                        header.classList.remove('is-hidden');
+                    }
+                    scrollAnchor = current;
+                }
+            }, { passive: true });
+            header.addEventListener('focusin', function () { header.classList.remove('is-hidden'); });
+        }
+
         // Nút về đầu trang: chỉ hiện khi đã cuộn xuống
         var top = document.getElementById('backToTop');
         window.addEventListener('scroll', function () {
@@ -353,7 +383,9 @@
             var sku = qvBtn.dataset.sku;
             var name = qvBtn.dataset.name;
             var price = qvBtn.dataset.price;
-            var image = qvBtn.dataset.image;
+            var images;
+            try { images = JSON.parse(qvBtn.dataset.images || '[]'); } catch (error) { images = []; }
+            if (!Array.isArray(images)) images = [];
             var brand = qvBtn.dataset.brand;
             var grade = qvBtn.dataset.grade;
             var scale = qvBtn.dataset.scale;
@@ -362,7 +394,9 @@
             var stock = parseInt(qvBtn.dataset.stock, 10) || 0;
             var detailUrl = qvBtn.dataset.detailUrl;
 
-            document.getElementById('qvBrand').textContent = brand || 'BANDAI';
+            var brandEl = document.getElementById('qvBrand');
+            brandEl.textContent = brand || '';
+            brandEl.style.display = brand ? 'inline-block' : 'none';
             document.getElementById('qvName').textContent = name;
             document.getElementById('qvSku').textContent = sku;
             document.getElementById('qvPrice').textContent = price;
@@ -371,13 +405,42 @@
             document.getElementById('qvDetailLink').href = detailUrl;
 
             var imgEl = document.getElementById('qvImage');
-            if (image) {
-                imgEl.src = image;
-                imgEl.style.display = 'block';
-            } else {
-                imgEl.src = '';
-                imgEl.style.display = 'none';
+            var thumbs = document.getElementById('qvThumbnails');
+            var previous = document.getElementById('qvPrev');
+            var next = document.getElementById('qvNext');
+            var index = 0;
+            thumbs.replaceChildren();
+            imgEl.style.display = images.length ? 'block' : 'none';
+            document.getElementById('qvNoImage').hidden = images.length > 0;
+            previous.hidden = next.hidden = images.length < 2;
+            imgEl.alt = name || '';
+            function showImage(target) {
+                if (!images.length) { imgEl.removeAttribute('src'); return; }
+                index = (target + images.length) % images.length;
+                imgEl.src = images[index];
+                Array.from(thumbs.children).forEach(function (button, i) {
+                    button.classList.toggle('active', i === index);
+                    button.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+                });
             }
+            if (images.length > 1) {
+                images.forEach(function (url, i) {
+                    var button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'product-thumb-btn';
+                    button.setAttribute('aria-label', 'Xem ảnh ' + (i + 1));
+                    var thumbnail = document.createElement('img');
+                    thumbnail.src = url;
+                    thumbnail.alt = '';
+                    thumbnail.className = 'w-100 h-100 object-fit-contain';
+                    button.appendChild(thumbnail);
+                    button.addEventListener('click', function () { showImage(i); });
+                    thumbs.appendChild(button);
+                });
+            }
+            previous.onclick = function () { showImage(index - 1); };
+            next.onclick = function () { showImage(index + 1); };
+            showImage(0);
 
             var gradeEl = document.getElementById('qvGrade');
             gradeEl.textContent = grade;

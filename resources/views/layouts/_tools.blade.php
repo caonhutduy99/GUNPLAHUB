@@ -24,7 +24,7 @@
 
     @unless($toolsIsAdmin)
         <a href="{{ route('orders.index') }}" class="gh-iconbtn" title="Đơn hàng của tôi" aria-label="Đơn hàng của tôi">
-            <x-icon name="package-open" size="1.1rem" />
+            <x-icon name="truck" size="1.1rem" />
         </a>
     @endunless
 
@@ -44,7 +44,7 @@
                 @endif
                 <li><a class="dropdown-item" href="{{ route('profile.show') }}"><x-icon name="user" class="me-2" />Tài khoản</a></li>
                 @unless($toolsIsAdmin)
-                    <li><a class="dropdown-item" href="{{ route('orders.index') }}"><x-icon name="package-open" class="me-2" />Đơn hàng của tôi</a></li>
+                    <li><a class="dropdown-item" href="{{ route('orders.index') }}"><x-icon name="truck" class="me-2" />Đơn hàng của tôi</a></li>
                 @endunless
                 <li><hr class="dropdown-divider"></li>
                 <li>

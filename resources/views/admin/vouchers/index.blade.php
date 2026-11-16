@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3 class="mb-0"><x-icon name="ticket" class="me-2" />Quản lý mã giảm giá</h3>
+    <h3 class="mb-0">Quản lý mã giảm giá</h3>
     <a href="{{ route('admin.vouchers.create') }}" class="btn btn-dark">
         + Thêm mã giảm giá
     </a>

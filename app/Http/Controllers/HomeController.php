@@ -16,7 +16,7 @@ class HomeController extends Controller
     public function index()
     {
         // Sản phẩm khách có thể nhìn thấy (không gồm Ngừng kinh doanh)
-        $visible = fn (): Builder => Product::with(['category', 'brand'])->where('status', '!=', 'Ngừng kinh doanh');
+        $visible = fn (): Builder => Product::with(['category', 'brand', 'images'])->where('status', '!=', 'Ngừng kinh doanh');
 
         // Nổi bật: sản phẩm admin đã đánh dấu. Chưa đánh dấu sản phẩm nào thì lấy các sản phẩm giá cao còn hàng.
         $featured = $visible()->where('is_featured', true)->latest()->take(self::SECTION_SIZE)->get();

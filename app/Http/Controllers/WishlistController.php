@@ -13,7 +13,7 @@ class WishlistController extends Controller
     {
         $items = $request->user()
             ->wishlistItems()
-            ->with('product.category', 'product.brand')
+            ->with('product.category', 'product.brand', 'product.images')
             ->latest()
             ->get();
 

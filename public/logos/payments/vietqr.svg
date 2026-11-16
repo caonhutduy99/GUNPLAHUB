@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" role="img" aria-label="VietQR">
-  <!-- LOGO TẠM: thay bằng logo chính thức của VietQR (giữ nguyên tên file vietqr.svg) -->
-  <text x="60" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.5">
-    <tspan fill="#0B3C7D">Viet</tspan><tspan fill="#E31E24">QR</tspan>
-  </text>
-</svg>
