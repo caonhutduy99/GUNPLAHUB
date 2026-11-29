@@ -64,7 +64,7 @@
     {{-- Phần thiết lập giá & quy tắc: giá bán không thấp hơn giá nhập --}}
     <div class="col-md-4">
         <label for="cost_price" class="form-label">Giá nhập / Giá vốn (VNĐ) <span class="text-danger">*</span></label>
-        <input type="number" id="cost_price" name="cost_price" min="0" step="1000"
+        <input type="number" id="cost_price" name="cost_price" min="0" step="any"
                value="{{ old('cost_price', $editing ? (int) $product->cost_price : '') }}"
                class="form-control @error('cost_price') is-invalid @enderror" required
                placeholder="Ví dụ: 250000">
@@ -76,7 +76,7 @@
 
     <div class="col-md-4">
         <label for="price" class="form-label">Giá bán (VNĐ) <span class="text-danger">*</span></label>
-        <input type="number" id="price" name="price" min="1" step="1000"
+        <input type="number" id="price" name="price" min="1" step="any"
                value="{{ old('price', $editing ? (int) $product->price : '') }}"
                class="form-control @error('price') is-invalid @enderror" required
                placeholder="Ví dụ: 350000">

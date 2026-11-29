@@ -94,12 +94,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::get('orders/{order}', [AdminOrderController::class, 'show'])->whereNumber('order')->name('orders.show');
     Route::post('orders/{order}/transition', [AdminOrderController::class, 'transition'])->whereNumber('order')->name('orders.transition');
-    Route::resource('categories', CategoryController::class)->except('show');
+    Route::get('categories/create', fn () => to_route('admin.categories.index'))->name('categories.create');
+    Route::resource('categories', CategoryController::class)->except(['show', 'create']);
     Route::resource('products', ProductController::class)->except('show');
     Route::delete('products/{product}/images/{image}', [ProductController::class, 'destroyImage'])
         ->whereNumber('image')
         ->name('products.images.destroy');
-    Route::resource('brands', BrandController::class)->except('show');
+    Route::get('brands/create', fn () => to_route('admin.brands.index'))->name('brands.create');
+    Route::resource('brands', BrandController::class)->except(['show', 'create']);
     Route::resource('vouchers', VoucherController::class)->except('show');
     Route::get('contacts', [ContactMessageController::class, 'index'])->name('contacts.index');
 

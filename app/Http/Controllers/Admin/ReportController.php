@@ -94,7 +94,7 @@ class ReportController extends Controller
             $cursor = $cursor->startOfYear();
         }
 
-        for ($i = 0; $cursor->lte($to) && $i < 400; $i++) {
+        while ($cursor->lte($to)) {
             $key = $cursor->format($phpFormat);
             $row = $rows->get($key);
             $series[] = [
@@ -158,10 +158,13 @@ class ReportController extends Controller
         if ($from->gt($to)) {
             [$from, $to] = [$to->copy(), $from->copy()];
         }
-        // Giới hạn khoảng xem để biểu đồ không quá dài
-        if ($period === 'day' && $from->diffInDays($to) > 365) {
-            $from = $to->copy()->subDays(365);
-        }
+        // Dùng cùng một khoảng ngày cho biểu đồ, số tổng hợp và CSV.
+        $earliest = match ($period) {
+            'day' => $to->copy()->subDays(365),
+            'month' => $to->copy()->startOfMonth()->subMonths(399),
+            default => $to->copy()->startOfYear()->subYears(399),
+        };
+        $from = $from->max($earliest);
 
         return [$from->copy()->startOfDay(), $to->copy()->endOfDay(), $period];
     }
@@ -217,10 +220,10 @@ class ReportController extends Controller
         }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
-    private function parseDate(?string $value): ?Carbon
+    private function parseDate(mixed $value): ?Carbon
     {
         try {
-            return $value ? Carbon::parse($value) : null;
+            return is_string($value) && $value !== '' ? Carbon::parse($value) : null;
         } catch (\Throwable) {
             return null;
         }
