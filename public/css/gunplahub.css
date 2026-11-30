@@ -1,15 +1,4 @@
-/* ==========================================================================
-   GunplaHub - hệ thiết kế giao diện
-   Nguyên tắc: tối giản, phẳng, viền mảnh, MỘT màu nhấn.
-   Dấu hiệu nhận diện: thanh nhấn dọc 3px bên trái (left accent bar).
-   Màu của thanh mang ý nghĩa: xanh = thông tin/mặc định, xanh lá = ổn,
-   cam = cần chú ý, đỏ = cần xử lý, xám = không khả dụng.
-   Giao diện sáng/tối được chọn bằng thuộc tính data-bs-theme trên <html>.
-   ========================================================================== */
-
-/* -------------------------------------------------------------------------
-   1. Biến màu - GIAO DIỆN SÁNG
-   ------------------------------------------------------------------------- */
+/* Giao diện sáng */
 :root,
 [data-bs-theme="light"] {
     --gh-font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -105,9 +94,7 @@
     --bs-focus-ring-color: rgba(29, 78, 216, 0.3);
 }
 
-/* -------------------------------------------------------------------------
-   2. Biến màu - GIAO DIỆN TỐI
-   ------------------------------------------------------------------------- */
+/* Giao diện tối */
 [data-bs-theme="dark"] {
     --gh-bg: #0e1116;
     --gh-surface: #151922;
@@ -191,7 +178,7 @@
     --bs-focus-ring-color: rgba(122, 162, 255, 0.35);
 }
 
-/* Tên biến cũ: các view có CSS riêng vẫn dùng được các biến này */
+/* Biến màu dùng cho các phần giao diện cũ */
 :root,
 [data-bs-theme="light"],
 [data-bs-theme="dark"] {
@@ -215,9 +202,7 @@
     --gh-shadow-hover: var(--gh-shadow-float);
 }
 
-/* -------------------------------------------------------------------------
-   3. Nền tảng
-   ------------------------------------------------------------------------- */
+/* Kiểu chung */
 html { scroll-behavior: smooth; }
 
 body {
@@ -266,24 +251,20 @@ hr { border-color: var(--gh-line); opacity: 1; }
     mask: var(--gh-icon-url) center / contain no-repeat;
 }
 
-/* Tiện ích màu theo hệ mới */
+/* Các lớp màu dùng chung */
 .text-accent { color: var(--gh-accent) !important; }
 .bg-accent { background-color: var(--gh-accent) !important; color: var(--gh-on-accent) !important; }
 .border-accent { border-color: var(--gh-accent) !important; }
 .text-muted { color: var(--gh-muted) !important; }
 
-/* Bỏ bóng đổ, bo tròn và chữ in hoa kiểu cũ trên toàn site */
+/* Ghi đè bóng đổ, bo góc và chữ hoa của Bootstrap */
 .shadow, .shadow-sm, .shadow-lg { box-shadow: none !important; }
 .rounded-pill:not(.badge) { border-radius: var(--gh-r) !important; }
 .rounded-3 { border-radius: var(--gh-r) !important; }
 .rounded-4 { border-radius: var(--gh-r-card) !important; }
 .text-uppercase { text-transform: none !important; letter-spacing: normal !important; }
 
-/* -------------------------------------------------------------------------
-   4. THANH NHẤN BÊN TRÁI
-   Dùng ::before để thanh luôn hiện dù phần tử có border-0 hay overflow-hidden.
-   Đổi màu bằng biến --bar hoặc các class bar-*.
-   ------------------------------------------------------------------------- */
+/* Thanh nhấn bên trái, đổi màu qua biến --bar hoặc lớp bar-*. */
 .bar-accent  { --bar: var(--gh-accent); }
 .bar-success { --bar: var(--gh-success); }
 .bar-warning { --bar: var(--gh-warning); }
@@ -328,9 +309,7 @@ main h3.mb-0,
 main h1 { font-size: 1.6rem; font-weight: 700; }
 main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 
-/* -------------------------------------------------------------------------
-   5. Card, bảng, danh sách
-   ------------------------------------------------------------------------- */
+/* Card, bảng, danh sách */
 .card {
     --bs-card-bg: var(--gh-surface);
     --bs-card-border-color: var(--gh-line);
@@ -395,9 +374,7 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 
 .breadcrumb { --bs-breadcrumb-divider-color: var(--gh-muted); font-size: 0.85rem; }
 
-/* -------------------------------------------------------------------------
-   6. Nút bấm
-   ------------------------------------------------------------------------- */
+/* Nút bấm */
 .btn {
     --bs-btn-font-weight: 500;
     --bs-btn-border-radius: var(--gh-r);
@@ -550,9 +527,7 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 }
 .btn-link { --bs-btn-color: var(--gh-accent); --bs-btn-hover-color: var(--gh-accent-hover); }
 
-/* -------------------------------------------------------------------------
-   7. Biểu mẫu
-   ------------------------------------------------------------------------- */
+/* Biểu mẫu */
 .form-label { font-size: 0.875rem; font-weight: 500; color: var(--gh-ink-2); margin-bottom: 0.35rem; }
 
 .form-control,
@@ -588,9 +563,7 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 .form-text { color: var(--gh-muted); }
 .invalid-feedback, .dynamic-feedback { font-size: 0.82rem; }
 
-/* -------------------------------------------------------------------------
-   8. Nhãn, thông báo, dropdown, modal
-   ------------------------------------------------------------------------- */
+/* Nhãn, thông báo, dropdown, modal */
 .badge {
     font-weight: 500;
     letter-spacing: 0;
@@ -669,9 +642,7 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 .text-bg-dark { background-color: var(--gh-ink) !important; color: var(--gh-bg) !important; }
 .text-bg-secondary, .text-bg-light { background-color: var(--gh-surface-2) !important; color: var(--gh-ink-2) !important; }
 
-/* -------------------------------------------------------------------------
-   9. Thanh điều hướng, công cụ đầu trang
-   ------------------------------------------------------------------------- */
+/* Thanh điều hướng, công cụ đầu trang */
 .gh-navbar {
     background: var(--gh-surface);
     border-bottom: 1px solid var(--gh-line);
@@ -830,9 +801,7 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 }
 .commit-badge .gh-icon { color: var(--gh-accent); }
 
-/* -------------------------------------------------------------------------
-   10. Trang quản trị: thanh bên trái
-   ------------------------------------------------------------------------- */
+/* Trang quản trị: thanh bên trái */
 .gh-shell { display: flex; flex: 1 1 auto; align-items: stretch; min-width: 0; }
 .gh-admin-main { flex: 1 1 auto; min-width: 0; max-width: 1360px; padding: 1.5rem 1rem; }
 
@@ -870,9 +839,7 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
     .gh-admin-main { padding: 1.75rem 2rem; }
 }
 
-/* -------------------------------------------------------------------------
-   11. Chân trang, nút nổi
-   ------------------------------------------------------------------------- */
+/* Chân trang, nút nổi */
 .gh-footer { background: var(--gh-surface); border-top: 1px solid var(--gh-line); color: var(--gh-ink-2); }
 .gh-footer .text-muted { color: var(--gh-muted) !important; }
 .gh-footer a { color: var(--gh-ink-2); text-decoration: none; }
@@ -908,9 +875,7 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 .float-btn:hover { background: var(--gh-accent-soft); border-color: var(--gh-accent); color: var(--gh-accent); }
 .float-btn.zalo { font-size: 0.72rem; }
 
-/* -------------------------------------------------------------------------
-   12. Cửa hàng: thẻ sản phẩm, menu danh mục, bộ lọc
-   ------------------------------------------------------------------------- */
+/* Cửa hàng: thẻ sản phẩm, menu danh mục, bộ lọc */
 .card-product { cursor: pointer; transition: border-color 0.15s ease; }
 .card-product:hover { border-color: var(--gh-line-strong); }
 .card-product .product-media-wrapper { background: #ffffff; padding: 1rem 1rem 0.5rem; }
@@ -1255,7 +1220,7 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 .float-btn.zalo:hover { background: #eaf3ff; border-color: #0068ff; }
 .float-btn.zalo img { width: 30px; height: 30px; object-fit: contain; }
 
-/* Roslyn's Blue (49BB 51/186) cho chế độ sáng. */
+/* Màu nền ở giao diện sáng. */
 [data-bs-theme="light"] .gh-navbar,
 [data-bs-theme="light"] .gh-footer { background-color: #a7bedc; border-color: #8da9ca; }
 [data-bs-theme="light"] .gh-footer,
@@ -1264,7 +1229,7 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 [data-bs-theme="light"] .gh-footer a:hover { color: #113ca8; }
 [data-bs-theme="light"] .gh-footer .border-top { border-color: #8da9ca !important; }
 
-/* Dải cam kết dễ đọc hơn trên mọi kích thước màn hình. */
+/* Khoảng cách và cỡ chữ của dải cam kết. */
 .gh-commitments { padding: .7rem 1rem; gap: .6rem 2rem; }
 .commit-badge { font-size: 1rem; gap: .55rem; }
 .commit-badge .gh-icon { font-size: 1.15rem; }
@@ -1320,7 +1285,7 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) { .gh-site-header { transition: none; } }
 
-/* Tiêu đề chính khu vực quản trị theo trang quản lý sản phẩm. */
+/* Tiêu đề trang quản trị. */
 .gh-admin-pages .gh-admin-main > h3,
 .gh-admin-pages .gh-admin-main > div > h3 {
     border-left: var(--gh-bar) solid var(--gh-accent);
@@ -1330,12 +1295,12 @@ main h3.mb-0 { font-size: 1.35rem; font-weight: 700; }
     line-height: 1.25;
 }
 
-/* Nhận diện thương hiệu. */
+/* Logo cửa hàng. */
 .gh-navbar .gh-logo { width: 46px; height: 46px; }
 .gh-footer .gh-logo { width: 48px; height: 48px; }
 .gh-auth-brand::before { display: none; }
 
-/* Blue Wedding đậm hơn cho navbar và footer ở giao diện tối. */
+/* Màu thanh điều hướng và chân trang ở giao diện tối. */
 [data-bs-theme="dark"] .gh-navbar,
 [data-bs-theme="dark"] .gh-footer { background-color: #123a60; border-color: #315a7c; }
 [data-bs-theme="dark"] .gh-navbar .gh-brand,

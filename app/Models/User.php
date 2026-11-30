@@ -15,7 +15,7 @@ class User extends Authenticatable implements CanResetPassword
 {
     use CanResetPasswordTrait, HasFactory, Notifiable;
 
-    /** Các lý do đưa vào danh sách đen (theo báo cáo UC-03) */
+    /** Các lý do đưa khách vào blacklist. */
     public const BLACKLIST_REASONS = ['Bom hàng', 'Nợ xấu', 'Gian lận thanh toán', 'Khác'];
 
     protected $fillable = [

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedInteger('quantity');
             $table->decimal('unit_price', 10, 2);
 
-            // Khóa chính kép theo thiết kế
+            // Mỗi sản phẩm có một dòng trong đơn.
             $table->primary(['order_id', 'product_sku']);
         });
 

@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('audit_logs', function (Blueprint $table) {
-            $table->string('ip_address', 45)->nullable()->after('action');   // Ở đâu
+            $table->string('ip_address', 45)->nullable()->after('action');   // Địa chỉ IP
             $table->string('user_agent', 255)->nullable()->after('ip_address'); // Thiết bị
             $table->index('timestamp');
         });

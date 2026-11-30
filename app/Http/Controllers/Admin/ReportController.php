@@ -17,7 +17,7 @@ class ReportController extends Controller
 
     private const DELIVERED_AT = 'COALESCE(orders.delivered_at, orders.order_date)';
 
-    // ---------------- Doanh thu ----------------
+    // Doanh thu
 
     public function revenue(Request $request)
     {
@@ -169,7 +169,7 @@ class ReportController extends Controller
         return [$from->copy()->startOfDay(), $to->copy()->endOfDay(), $period];
     }
 
-    // ---------------- Tồn kho ----------------
+    // Tồn kho
 
     public function inventory()
     {
@@ -206,7 +206,7 @@ class ReportController extends Controller
         });
     }
 
-    // ---------------- Hàm phụ ----------------
+    // Hàm phụ
 
     /** Xuất CSV mở được bằng Excel (có BOM UTF-8 và dòng sep=; để Excel tách cột đúng) */
     private function csv(string $filename, callable $write): StreamedResponse

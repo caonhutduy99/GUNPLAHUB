@@ -10,7 +10,7 @@ use App\Models\Brand;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Đăng ký các dịch vụ dùng chung.
      */
     public function register(): void
     {
@@ -18,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Nạp danh mục và thương hiệu cho menu.
      */
     public function boot(): void
     {

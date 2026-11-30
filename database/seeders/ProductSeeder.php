@@ -17,7 +17,7 @@ class ProductSeeder extends Seeder
         $brands = Brand::pluck('id', 'name');
 
         // [sku, danh mục, hãng, tên, giá (VNĐ), tồn kho, grade, tỷ lệ, series, trạng thái]
-        // SKU bắt đầu bằng mã hãng. Giá và tồn kho chỉ là DỮ LIỆU MẪU để phát triển/demo.
+        // SKU có tiền tố hãng. Giá và tồn kho là dữ liệu mẫu.
         // Dụng cụ và mô hình nhân vật không có grade, tỷ lệ, series.
         $items = [
             ['BAN-HG-UC-001', 'Gunpla HG', 'Bandai', 'HG 1/144 RX-78-2 Gundam (Revive)', 350000, 25, 'HG', '1/144', 'UC', 'Còn hàng'],
@@ -53,7 +53,7 @@ class ProductSeeder extends Seeder
         ];
 
         foreach ($items as [$sku, $categoryName, $brandName, $name, $price, $stock, $grade, $scale, $series, $status]) {
-            // Giá nhập mẫu bằng 70% giá bán để thỏa quy tắc giá bán >= giá nhập
+            // Giá nhập mẫu bằng 70% giá bán.
             $costPrice = round($price * 0.7);
 
             $product = Product::updateOrCreate(['sku' => $sku], [
@@ -84,11 +84,11 @@ class ProductSeeder extends Seeder
             }
         }
 
-        // Sản phẩm nổi bật mẫu cho trang chủ (admin có thể đổi trong trang sửa sản phẩm)
+        // Đánh dấu sản phẩm nổi bật mẫu.
         Product::whereIn('sku', ['BAN-MG-UC-002', 'BAN-PG-UC-001', 'BAN-MG-SEED-001', 'BAN-RG-SEED-001'])
             ->update(['is_featured' => true]);
 
-        // Mô tả và phụ kiện đi kèm mẫu (chỉ điền khi chưa có nội dung)
+        // Điền mô tả và phụ kiện mẫu nếu còn trống.
         Product::where('sku', 'BAN-RG-UC-001')->whereNull('description')->update([
             'description' => 'Mẫu Real Grade tỷ lệ 1/144 với khung xương bên trong và cơ cấu khớp chi tiết, phù hợp cho người đã quen lắp Gunpla.',
             'accessories' => "Beam Rifle\nBeam Saber x2\nShield\nHyper Bazooka\nBộ bàn tay thay thế\nDecal nước",

@@ -3,7 +3,7 @@
 namespace App\Support;
 
 /**
- * Quy tắc tính tiền theo báo cáo (mục 1.2.4):
+ * Cách tính phí ship và tổng tiền:
  * - Phí vận chuyển mặc định 25.000 VNĐ toàn quốc.
  * - Miễn phí vận chuyển cho đơn có tiền hàng từ 1.000.000 VNĐ.
  * - Tổng tiền = Tiền hàng + Phí vận chuyển - Giảm giá.

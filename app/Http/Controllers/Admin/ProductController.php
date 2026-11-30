@@ -183,9 +183,8 @@ class ProductController extends Controller
     }
 
     /**
-     * "Xóa" sản phẩm = chuyển sang Ngừng kinh doanh (xóa mềm).
-     * Không xóa thật để không làm hỏng lịch sử đơn hàng.
-     * Muốn bán lại: vào Sửa và đổi trạng thái.
+     * Chuyển sản phẩm sang "Ngừng kinh doanh" để giữ lịch sử đơn hàng.
+     * Có thể bán lại bằng cách sửa trạng thái.
      */
     public function destroy(Product $product): RedirectResponse
     {
@@ -216,7 +215,7 @@ class ProductController extends Controller
         return back()->with('success', 'Đã xóa ảnh sản phẩm.');
     }
 
-    // ---------------- Hàm phụ ----------------
+    // Hàm phụ
 
     private function categoryFrom(Request $request): ?Category
     {

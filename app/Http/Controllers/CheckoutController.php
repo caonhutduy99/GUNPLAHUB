@@ -15,7 +15,7 @@ use Throwable;
 
 class CheckoutController extends Controller
 {
-    /** Các phương thức thanh toán đang hỗ trợ (VNPay sẽ thêm ở bước tích hợp cổng thanh toán) */
+    /** Các phương thức thanh toán. VNPay và VietQR dùng cho demo. */
     private const PAYMENT_METHODS = ['COD', 'VNPAY', 'VIETQR'];
 
     public function create(Request $request, OrderService $orders)
@@ -41,7 +41,7 @@ class CheckoutController extends Controller
         return view('checkout.create', $quote + ['user' => $user, 'code' => $code]);
     }
 
-    /** Bấm "Áp dụng": kiểm tra mã và ghi nhớ trong session, giữ nguyên thông tin đã nhập. */
+    /** Kiểm tra voucher và lưu mã vào session. */
     public function applyVoucher(Request $request, OrderService $orders): RedirectResponse
     {
         $request->validate(
@@ -111,7 +111,7 @@ class CheckoutController extends Controller
 
         session()->forget('checkout_voucher');
         $order->load(['user', 'details.product']);
-        // Đơn đã được tạo xong; nếu gửi email lỗi (SMTP...) thì chỉ ghi log, không báo lỗi cho khách
+        // Ghi log nếu gửi email lỗi vì đơn đã tạo thành công.
         try {
             Mail::to($order->user->email)->send(new OrderConfirmation($order));
         } catch (Throwable $e) {

@@ -168,7 +168,7 @@
             </div>
         </div>
 
-        {{-- Cột Tóm tắt đơn hàng --}}
+        {{-- Tóm tắt đơn hàng --}}
         <div class="col-lg-5">
             <div class="card shadow-sm border" style="border-radius: var(--gh-radius); position: sticky; top: 84px;">
                 <div class="card-header bg-transparent py-3 border-bottom d-flex align-items-center justify-content-between" style="border-color: var(--gh-border) !important;">
@@ -177,7 +177,7 @@
                 </div>
 
                 <div class="card-body p-4">
-                    {{-- Danh sách rút gọn các sản phẩm --}}
+                    {{-- Sản phẩm trong đơn --}}
                     <div class="d-flex flex-column gap-3 mb-4" style="max-height: 280px; overflow-y: auto;">
                         @foreach($lines as $line)
                             <div class="d-flex align-items-center justify-content-between gap-2 pb-2 border-bottom" style="border-color: var(--gh-border) !important;">

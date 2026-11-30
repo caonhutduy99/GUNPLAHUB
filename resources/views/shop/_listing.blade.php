@@ -1,4 +1,4 @@
-{{-- Bộ lọc + sắp xếp + danh sách sản phẩm kiểu Clean & Premium Storefront --}}
+{{-- Bộ lọc, sắp xếp và danh sách sản phẩm --}}
 @php
     $selectedBrands = (array) request('brand_id', []);
     $brandVisible = 6;
@@ -7,7 +7,7 @@
 @endphp
 
 <div class="row g-4">
-    {{-- Sidebar Bộ lọc thông minh --}}
+    {{-- Bộ lọc bên trái --}}
     <div class="col-lg-3 mb-4">
         <form method="GET" action="{{ $action }}" class="card shadow-sm border" style="border-radius: var(--gh-radius); position: sticky; top: 84px;">
             <div class="card-header bg-transparent py-3 border-bottom d-flex align-items-center justify-content-between" style="border-color: var(--gh-border) !important;">
@@ -141,9 +141,9 @@
         </form>
     </div>
 
-    {{-- Danh sách sản phẩm & Toolbar sắp xếp --}}
+    {{-- Danh sách sản phẩm và sắp xếp --}}
     <div class="col-lg-9">
-        {{-- Toolbar phía trên --}}
+        {{-- Thanh sắp xếp --}}
         <div class="shop-sort-toolbar d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 p-3 rounded-3 border">
             <div class="d-flex align-items-center gap-2">
                 @if(request('q'))
@@ -185,7 +185,7 @@
             @endforelse
         </div>
 
-        {{-- Phân trang chuẩn --}}
+        {{-- Phân trang --}}
         <div class="mt-4 d-flex justify-content-center">
             {{ $products->links('pagination::bootstrap-5') }}
         </div>

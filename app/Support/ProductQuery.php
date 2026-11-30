@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 
 /**
- * Xử lý chung việc lọc, tìm kiếm, sắp xếp sản phẩm cho Trang chủ và Cửa hàng.
+ * Tìm, lọc và sắp xếp sản phẩm.
  */
 class ProductQuery
 {
@@ -27,8 +27,8 @@ class ProductQuery
     ];
 
     /**
-     * Các mức giá có sẵn dạng checkbox (chọn nhiều mức = hoặc).
-     * Mỗi khoảng là (min, max], riêng khoảng đầu là [min, max] để không bị trùng biên.
+     * Chọn nhiều mức giá thì lấy sản phẩm thuộc bất kỳ mức nào đã chọn.
+     * Giá đúng mốc ranh giới chỉ thuộc một khoảng.
      */
     public const PRICE_RANGES = [
         'under_100' => ['label' => 'Dưới 100.000đ', 'min' => null, 'max' => 100000, 'max_op' => '<'],

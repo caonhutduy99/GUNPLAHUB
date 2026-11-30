@@ -33,7 +33,6 @@ class CategorySeeder extends Seeder
             ['Suyata Model', Category::KIND_FIGURES, 25],
         ];
 
-        // Migration đã chèn sẵn các danh mục dụng cụ/nhân vật nên dùng updateOrCreate để không bị trùng.
         foreach ($categories as [$name, $kind, $sort]) {
             Category::updateOrCreate(['name' => $name], ['kind' => $kind, 'sort_order' => $sort]);
         }

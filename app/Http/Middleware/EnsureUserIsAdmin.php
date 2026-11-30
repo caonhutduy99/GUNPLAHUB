@@ -9,8 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserIsAdmin
 {
     /**
-     * Chỉ cho phép tài khoản có vai trò admin đi tiếp.
-     * Luôn dùng sau middleware 'auth'.
+     * Chỉ cho tài khoản admin truy cập.
+     * Dùng sau middleware auth.
      */
     public function handle(Request $request, Closure $next): Response
     {

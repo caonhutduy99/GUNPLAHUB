@@ -17,7 +17,7 @@ class OrderConfirmation extends Mailable
     public function __construct(public Order $order) {}
 
     /**
-     * Get the message envelope.
+     * Tiêu đề và thông tin email.
      */
     public function envelope(): Envelope
     {
@@ -27,7 +27,7 @@ class OrderConfirmation extends Mailable
     }
 
     /**
-     * Get the message content definition.
+     * Giao diện nội dung email.
      */
     public function content(): Content
     {
@@ -38,7 +38,7 @@ class OrderConfirmation extends Mailable
     }
 
     /**
-     * Get the attachments for the message.
+     * File đính kèm email.
      *
      * @return array<int, Attachment>
      */

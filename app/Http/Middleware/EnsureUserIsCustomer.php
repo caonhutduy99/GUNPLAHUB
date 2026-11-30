@@ -9,8 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserIsCustomer
 {
     /**
-     * Chỉ khách hàng mới có giỏ hàng. Tài khoản admin bị chặn.
-     * Luôn dùng sau middleware 'auth'.
+     * Chỉ cho khách hàng sử dụng các chức năng mua hàng.
+     * Dùng sau middleware auth.
      */
     public function handle(Request $request, Closure $next): Response
     {

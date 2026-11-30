@@ -23,7 +23,7 @@ use App\Http\Controllers\WishlistController;
 use App\Http\Middleware\EnsureUserIsCustomer;
 use Illuminate\Support\Facades\Route;
 
-// ---- Trang công khai ----
+// Trang công khai
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/san-pham', [ShopController::class, 'index'])->name('products.index');
 Route::get('/san-pham/{product}', [ShopController::class, 'show'])
@@ -34,7 +34,7 @@ Route::get('/san-pham/{product}', [ShopController::class, 'show'])
 Route::get('/lien-he', [ContactController::class, 'show'])->name('contact');
 Route::post('/lien-he', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
-// ---- Khách (chưa đăng nhập) ----
+// Khách (chưa đăng nhập)
 Route::middleware('guest')->group(function () {
     Route::get('/dang-nhap', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/dang-nhap', [AuthController::class, 'login'])->middleware('throttle:5,1');
@@ -47,7 +47,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/dang-ky', [AuthController::class, 'register']);
 });
 
-// ---- Đã đăng nhập (chung cho cả Admin và Khách) ----
+// Đã đăng nhập (chung cho cả Admin và Khách)
 Route::middleware('auth')->group(function () {
     Route::post('/dang-xuat', [AuthController::class, 'logout'])->name('logout');
     Route::get('/ho-so', [ProfileController::class, 'show'])->name('profile.show');
@@ -55,14 +55,14 @@ Route::middleware('auth')->group(function () {
     Route::put('/ho-so/doi-mat-khau', [ProfileController::class, 'updatePassword'])->name('profile.password');
 });
 
-// ---- Danh sách yêu thích (chỉ khách hàng đã đăng nhập) ----
+// Danh sách yêu thích (chỉ khách hàng đã đăng nhập)
 Route::middleware(['auth', EnsureUserIsCustomer::class])->prefix('yeu-thich')->name('wishlist.')->group(function () {
     Route::get('/', [WishlistController::class, 'index'])->name('index');
     Route::post('/{product}', [WishlistController::class, 'store'])->name('store');
     Route::delete('/{product}', [WishlistController::class, 'destroy'])->name('destroy');
 });
 
-// ---- Giỏ hàng (chỉ khách hàng đã đăng nhập) ----
+// Giỏ hàng (chỉ khách hàng đã đăng nhập)
 Route::middleware(['auth', EnsureUserIsCustomer::class])
     ->prefix('gio-hang')->name('cart.')->group(function () {
         Route::get('/', [CartController::class, 'index'])->name('index');
@@ -72,7 +72,7 @@ Route::middleware(['auth', EnsureUserIsCustomer::class])
         Route::delete('/{sku}', [CartController::class, 'remove'])->where('sku', '[A-Za-z0-9_-]+')->name('remove');
     });
 
-// ---- Đặt hàng và đơn hàng của tôi (chỉ khách hàng đã đăng nhập) ----
+// Đặt hàng và đơn hàng của tôi (chỉ khách hàng đã đăng nhập)
 Route::middleware(['auth', EnsureUserIsCustomer::class])->group(function () {
     Route::get('/thanh-toan', [CheckoutController::class, 'create'])->name('checkout.create');
     Route::post('/thanh-toan', [CheckoutController::class, 'store'])->name('checkout.store');
@@ -88,7 +88,7 @@ Route::middleware(['auth', EnsureUserIsCustomer::class])->group(function () {
     Route::post('/thanh-toan/{order}/sandbox', [OrderController::class, 'simulatePayment'])->whereNumber('order')->name('payments.simulate');
 });
 
-// ---- Khu vực quản trị (chỉ admin) ----
+// Khu vực quản trị (chỉ admin)
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');

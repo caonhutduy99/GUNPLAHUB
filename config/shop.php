@@ -7,8 +7,7 @@ return [
     'phone' => env('SHOP_PHONE', '0815432780'),
     'email' => env('SHOP_EMAIL', ''),
 
-    // Các cam kết hiển thị cạnh nút "Danh sách sản phẩm" ở trang chủ (không bấm được).
-    // Sửa nội dung tại đây; icon lấy từ https://icons.getbootstrap.com
+    // Các cam kết (không bấm được).
     'commitments' => [
         ['icon' => 'badge-check', 'text' => 'Sản phẩm chính hãng'],
         ['icon' => 'package-open', 'text' => 'Kiểm tra khi nhận hàng'],

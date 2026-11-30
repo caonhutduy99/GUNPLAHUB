@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::table('orders', function (Blueprint $table) {
             $table->text('cancel_reason')->nullable()->after('status');
-            // Trạng thái trước khi gửi yêu cầu hủy, để Admin từ chối thì đơn quay lại đúng chỗ cũ
+            // Lưu trạng thái cũ để khôi phục khi admin từ chối hủy.
             $table->string('status_before_cancel', 50)->nullable()->after('cancel_reason');
         });
     }

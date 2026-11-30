@@ -25,7 +25,7 @@ class VoucherSeeder extends Seeder
             'expiry_date' => now()->addMonths(3),
         ]);
 
-        // Mã đã hết hạn để thử nghiệm quy tắc kiểm tra hạn sử dụng
+        // Mã hết hạn để thử kiểm tra hạn dùng.
         Voucher::create([
             'code' => 'HETHAN',
             'discount_amount' => 10000,

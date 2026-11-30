@@ -39,7 +39,7 @@
 {{-- Danh mục và lối tắt --}}
 @include('shop._category_nav')
 
-{{-- Các khối sản phẩm: mỗi khối có nút "Xem tất cả" dẫn sang trang cửa hàng đã lọc/sắp xếp sẵn --}}
+{{-- Các mục sản phẩm và liên kết xem tất cả --}}
 @php
     $sections = [
         ['title' => 'Sản phẩm nổi bật', 'products' => $featured, 'href' => route('products.index', ['featured' => 1])],

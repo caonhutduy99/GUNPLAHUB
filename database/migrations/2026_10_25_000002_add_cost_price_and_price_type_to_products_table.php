@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('price_type', 50)->default('Giá bán lẻ')->after('cost_price');
         });
 
-        // Thiết lập giá nhập mặc định cho các sản phẩm hiện có (ước tính 70% giá bán) để thỏa mãn quy tắc price >= cost_price
+        // Gán giá nhập mẫu bằng 70% giá bán cho sản phẩm cũ.
         DB::statement('UPDATE products SET cost_price = ROUND(price * 0.7) WHERE cost_price = 0 OR cost_price IS NULL');
     }
 

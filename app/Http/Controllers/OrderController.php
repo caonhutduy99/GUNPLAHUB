@@ -112,7 +112,7 @@ class OrderController extends Controller
         $data = $request->validate(
             [
                 'return_reason' => ['required', 'string', 'min:10', 'max:500'],
-                // Ảnh minh chứng lỗi sản phẩm (UC-12)
+                // Ảnh minh chứng lỗi sản phẩm
                 'return_image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             ],
             array_merge(ValidationMessages::common(), [

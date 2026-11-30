@@ -1,4 +1,4 @@
-{{-- Thanh công cụ đầu trang: tìm kiếm, giao diện sáng/tối, đơn hàng, tài khoản, giỏ hàng --}}
+{{-- Thanh công cụ đầu trang --}}
 @php
     $toolsUser = auth()->user();
     $toolsIsAdmin = $toolsUser && $toolsUser->isAdmin();
@@ -18,7 +18,7 @@
         </form>
     @endunless
 
-    {{-- Đổi giao diện sáng/tối: script ở layout chèn icon vào nút này --}}
+    {{-- Nút đổi giao diện sáng/tối --}}
     <button type="button" id="themeToggle" class="gh-iconbtn theme-toggle"
             title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối"></button>
 

@@ -32,7 +32,7 @@ class DemoWorkflowTest extends TestCase
         }
         $this->post(route('checkout.store'), [
             'receiver_name' => $customer->full_name, 'receiver_phone' => '0912345678',
-            'shipping_address' => '123 Nguyễn Trãi, Thành phố Hồ Chí Minh', 'payment_method' => 'COD',
+            'shipping_address' => '123 Nguyễn Văn Linh, Thành phố Cần Thơ', 'payment_method' => 'COD',
         ])->assertSessionHasNoErrors();
         $order = $customer->orders()->latest('id')->firstOrFail();
         $this->get(route('orders.show', $order))->assertOk();

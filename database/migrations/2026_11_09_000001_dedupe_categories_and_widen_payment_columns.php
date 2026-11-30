@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // 1. Gộp các danh mục bị trùng tên (do seeder chạy sau migration) rồi đặt ràng buộc duy nhất.
+        // Gộp các danh mục bị trùng tên (do seeder chạy sau migration) rồi đặt ràng buộc duy nhất.
         $duplicates = DB::table('categories')
             ->select('name', DB::raw('MIN(id) as keep_id'))
             ->groupBy('name')
@@ -30,7 +30,7 @@ return new class extends Migration
             $table->unique('name');
         });
 
-        // 2. Đổi payment_method/status từ ENUM sang chuỗi để thêm trạng thái hoàn tiền
+        // Đổi payment_method/status từ ENUM sang chuỗi để thêm trạng thái hoàn tiền
         //    ("Chờ hoàn tiền", "Đã hoàn tiền") và bỏ phương thức MOMO không còn dùng.
         //    Giá trị hợp lệ do ứng dụng kiểm soát (Rule::in và hằng số trong model Payment).
         Schema::table('payments', function (Blueprint $table) {

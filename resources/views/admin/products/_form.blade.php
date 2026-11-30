@@ -61,7 +61,7 @@
         @enderror
     </div>
 
-    {{-- Phần thiết lập giá & quy tắc: giá bán không thấp hơn giá nhập --}}
+    {{-- Giá nhập và giá bán --}}
     <div class="col-md-4">
         <label for="cost_price" class="form-label">Giá nhập / Giá vốn (VNĐ) <span class="text-danger">*</span></label>
         <input type="number" id="cost_price" name="cost_price" min="0" step="any"

@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('audit_logs', function (Blueprint $table) {
             $table->id();
-            // nullable: cho phép ghi log của hệ thống tự động (Scheduler, Webhook)
+            // Cho phép ghi nhật ký khi không có tài khoản đăng nhập.
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->string('action', 255);
             $table->timestamp('timestamp')->useCurrent();

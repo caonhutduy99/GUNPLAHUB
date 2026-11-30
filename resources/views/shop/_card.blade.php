@@ -1,4 +1,4 @@
-{{-- Thẻ sản phẩm: màu thanh nhấn bên trái thể hiện tình trạng kho --}}
+{{-- Thẻ sản phẩm --}}
 @php
     $typeLabel = $product->grade ?: \Illuminate\Support\Str::before($product->category->name, ' – ');
     $isCustomer = auth()->check() && ! auth()->user()->isAdmin();

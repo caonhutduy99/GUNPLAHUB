@@ -18,7 +18,7 @@ return new class extends Migration
             $table->decimal('shipping_fee', 10, 2)->default(25000);
             $table->string('status', 50)->default('Chờ xác nhận');
 
-            // Bổ sung so với báo cáo: thông tin người nhận (bắt buộc để tạo vận đơn GHN)
+            // Thông tin người nhận dùng cho giao hàng.
             $table->string('receiver_name', 100);
             $table->string('receiver_phone', 15);
             $table->string('shipping_address', 500);

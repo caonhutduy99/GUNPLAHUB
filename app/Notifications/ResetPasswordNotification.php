@@ -16,7 +16,7 @@ class ResetPasswordNotification extends BaseResetPassword
     }
 
     /**
-     * Get the notification's delivery channels.
+     * Kênh gửi thông báo.
      *
      * @return array<int, string>
      */

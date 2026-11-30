@@ -1,4 +1,4 @@
-{{-- Thanh danh mục: nút menu lớn + lối tắt nhanh theo dòng mô hình, dụng cụ, nhân vật --}}
+{{-- Lối tắt danh mục --}}
 @php
     $kinds = \App\Models\Category::KINDS;
 
@@ -54,7 +54,7 @@
     ]);
 @endphp
 <div class="gh-catbar d-flex flex-wrap align-items-center gap-2 mb-4">
-    {{-- Các danh mục dùng chung khung ảnh để giữ nguyên tỷ lệ ảnh gốc. --}}
+    {{-- Giữ tỷ lệ gốc của ảnh danh mục. --}}
     <div class="gh-category-tiles">
         @foreach($grades as $grade => $info)
             <a href="{{ route('products.index', ['grade' => $grade]) }}" class="gh-category-tile" aria-label="{{ $info['label'] }}">

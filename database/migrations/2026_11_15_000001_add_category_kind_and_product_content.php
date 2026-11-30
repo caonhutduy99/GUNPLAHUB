@@ -36,14 +36,14 @@ return new class extends Migration
 
     public function up(): void
     {
-        // 1. Nhóm danh mục: gunpla (Gundam/Mecha), tools (dụng cụ), figures (mô hình nhân vật)
+        // Nhóm danh mục: gunpla (Gundam/Mecha), tools (dụng cụ), figures (mô hình nhân vật)
         Schema::table('categories', function (Blueprint $table) {
             $table->string('kind', 20)->default('gunpla')->after('name')->index();
         });
 
         DB::table('categories')->where('name', 'not like', 'Gunpla%')->update(['kind' => 'tools']);
 
-        // 2. Danh mục phụ kiện cũ không có sản phẩm thì bỏ đi (đã được thay bằng danh sách mới)
+        // Danh mục phụ kiện cũ không có sản phẩm thì bỏ đi (đã được thay bằng danh sách mới)
         foreach (self::OLD_ACCESSORIES as $name) {
             $id = DB::table('categories')->where('name', $name)->value('id');
             if ($id && ! DB::table('products')->where('category_id', $id)->exists()) {
@@ -51,7 +51,7 @@ return new class extends Migration
             }
         }
 
-        // 3. Thêm danh mục mới (updateOrInsert nên chạy lại không bị trùng)
+        // Thêm danh mục mới (updateOrInsert nên chạy lại không bị trùng)
         $now = now();
         foreach ([['tools', self::TOOLS], ['figures', self::FIGURES]] as [$kind, $items]) {
             foreach ($items as $name => $sort) {
@@ -62,7 +62,7 @@ return new class extends Migration
             }
         }
 
-        // 4. Nội dung sản phẩm: đánh dấu nổi bật, mô tả và phụ kiện đi kèm (do admin nhập)
+        // Nội dung sản phẩm: đánh dấu nổi bật, mô tả và phụ kiện đi kèm (do admin nhập)
         Schema::table('products', function (Blueprint $table) {
             $table->boolean('is_featured')->default(false)->after('status')->index();
             $table->text('description')->nullable()->after('is_featured');

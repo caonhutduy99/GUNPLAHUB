@@ -17,14 +17,15 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
- * Toàn bộ nghiệp vụ đặt hàng và hủy đơn. Controller chỉ gọi vào đây.
- * Tồn kho được TRỪ NGAY khi đặt hàng và HOÀN LẠI khi đơn bị hủy.
+ * Xử lý đặt hàng, hủy đơn và trả hàng.
+ * Trừ kho khi đặt hàng, hoàn kho khi hủy đơn.
  */
 class OrderService
 {
     /**
-     * Các thao tác Admin được phép làm, theo luồng trạng thái trong báo cáo.
-     * from: các trạng thái hiện tại cho phép; to: trạng thái mới (null = tính khi chạy).
+     * Các thao tác admin được phép thực hiện theo trạng thái đơn.
+     * from là trạng thái cho phép thao tác, to là trạng thái sau khi xử lý.
+     * Nếu to là null thì lấy lại trạng thái trước khi khách yêu cầu hủy.
      */
     public const ACTIONS = [
         'confirm' => ['from' => [Order::PENDING], 'to' => Order::CONFIRMED, 'label' => 'Xác nhận đơn', 'style' => 'success'],
@@ -50,7 +51,7 @@ class OrderService
     ];
 
     /**
-     * Tính trước các khoản tiền cho trang đặt hàng (chưa ghi gì vào CSDL).
+     * Tính tiền và kiểm tra giỏ hàng trước khi đặt.
      *
      * @return array{lines: Collection, problems: array, subtotal: float, shippingFee: int,
      *               discount: float, total: float, voucher: ?Voucher, voucherError: ?string}
@@ -104,9 +105,8 @@ class OrderService
     }
 
     /**
-     * Tạo đơn hàng từ giỏ hàng, trong MỘT transaction:
-     * kiểm tra lại tồn kho (khóa dòng), tính tiền, tạo đơn + chi tiết + thanh toán,
-     * trừ tồn kho, tăng lượt dùng mã giảm giá, xóa giỏ hàng.
+     * Tạo đơn, trừ kho, ghi lượt dùng voucher và xóa giỏ trong cùng transaction.
+     * Khóa dòng sản phẩm để kiểm tra lại tồn kho trước khi tạo đơn.
      */
     public function place(User $user, array $shipping, ?string $voucherCode, string $paymentMethod): Order
     {
@@ -271,7 +271,7 @@ class OrderService
                 throw new OrderException('Chỉ đơn hàng đã giao mới có thể yêu cầu trả hàng.');
             }
 
-            // Chỉ được yêu cầu trả hàng trong vòng 7 ngày kể từ khi nhận hàng (UC-12)
+            // Chỉ được yêu cầu trả hàng trong vòng 7 ngày kể từ khi nhận hàng
             if ($order->delivered_at && $order->delivered_at->lt(now()->subDays(7))) {
                 throw new OrderException('Đã quá 7 ngày kể từ khi nhận hàng nên không thể yêu cầu trả hàng.');
             }
@@ -299,8 +299,7 @@ class OrderService
     }
 
     /**
-     * Admin chuyển trạng thái đơn hàng theo đúng luồng, kèm các tác động đi theo:
-     * hoàn tồn kho, cập nhật thanh toán, cập nhật vận đơn, ghi Audit.
+     * Đổi trạng thái đơn và cập nhật kho, thanh toán, vận đơn, nhật ký.
      */
     public function transition(Order $order, string $action, ?string $note = null, ?ShipmentService $shipments = null): Order
     {
@@ -331,7 +330,7 @@ class OrderService
                     break;
 
                 case 'approve_cancel':
-                    // TODO (tích hợp GHN): gọi API Hủy đơn sang GHN trước khi hủy
+                    // TODO: Khi tích hợp GHN, gọi API hủy vận đơn tại đây.
                     $this->restock($order);
                     $this->failPayment($order);
                     $updates['status_before_cancel'] = null;
@@ -364,9 +363,9 @@ class OrderService
                     break;
 
                 case 'refund':
-                    // UC-12: Admin đã kiểm tra hàng trả còn nguyên vẹn nên cộng lại tồn kho
-                    // (lượt dùng mã giảm giá không trả lại). Khoản thanh toán được ghi nhận là đã hoàn tiền;
-                    // việc chuyển tiền thực tế do cửa hàng thực hiện ngoài hệ thống.
+                    // Hoàn kho sau khi admin kiểm tra hàng trả.
+                    // Giữ lượt dùng voucher và ghi nhận đã hoàn tiền.
+                    // Cửa hàng chuyển tiền hoàn cho khách bên ngoài hệ thống.
                     $this->restock($order, false);
                     Payment::where('order_id', $order->id)
                         ->whereIn('status', [Payment::SUCCESS, Payment::REFUND_PENDING])
@@ -389,9 +388,8 @@ class OrderService
     }
 
     /**
-     * Đơn không thành công: khoản thanh toán đang chờ được ghi nhận là thất bại;
-     * khoản đã thanh toán online chuyển sang "Chờ hoàn tiền" để cửa hàng hoàn tiền cho khách
-     * (hệ thống chưa tích hợp API hoàn tiền của cổng thanh toán).
+     * Khi đơn bị hủy hoặc hoàn về, đánh dấu khoản chưa trả là thất bại.
+     * Khoản đã trả online chuyển sang "Chờ hoàn tiền". Cửa hàng hoàn tiền thủ công.
      */
     private function failPayment(Order $order): void
     {

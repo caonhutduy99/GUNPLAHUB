@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Order extends Model
 {
-    // Các trạng thái đơn hàng theo báo cáo (mục 1.2.3.c)
+    // Các trạng thái đơn hàng.
     public const PENDING = 'Chờ xác nhận';
     public const CONFIRMED = 'Xác nhận và Tạo mã vận đơn';
     public const AWAITING_PICKUP = 'Chờ lấy hàng';

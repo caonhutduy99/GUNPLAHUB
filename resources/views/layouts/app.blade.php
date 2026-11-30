@@ -94,7 +94,7 @@
 
 @if($isAdmin)
 <div class="gh-shell">
-    {{-- Thanh bên quản trị: mục đang chọn có thanh nhấn bên trái --}}
+    {{-- Menu quản trị --}}
     <aside class="gh-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="adminSidebar" aria-label="Menu quản trị">
         <div class="offcanvas-header d-lg-none">
             <span class="gh-brand has-logo"><img class="gh-logo" src="{{ asset('images/brand/logo-96.png') }}" srcset="{{ asset('images/brand/logo.png') }} 2x" width="40" height="40" alt="GunplaHub"><span><strong>Gunpla</strong>Hub</span><span class="gh-brand-sub">Quản trị</span></span>
@@ -247,7 +247,7 @@
     @endunless
 </div>
 
-{{-- Modal Xem nhanh sản phẩm (Quick View) --}}
+{{-- Hộp xem nhanh sản phẩm --}}
 <div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
@@ -315,7 +315,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     (function () {
-        // Đổi giao diện sáng/tối: chỉ hiển thị icon tròn nhỏ
+        // Đổi giao diện sáng/tối
         var btn = document.getElementById('themeToggle');
         var root = document.documentElement;
 
@@ -366,7 +366,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // 1. Xem nhanh chi tiết sản phẩm (Quick View Modal)
+        // Xem nhanh sản phẩm
         document.addEventListener('click', function (e) {
             var card = e.target.closest('.product-card-link');
             if (!card || e.target.closest('a, button, form, input, select, textarea')) {
@@ -469,7 +469,7 @@
             }
         });
 
-        // 2. Nút ẩn / hiện mật khẩu
+        // Ẩn hoặc hiện mật khẩu
         document.addEventListener('click', function (e) {
             var toggleBtn = e.target.closest('.btn-toggle-password');
             if (!toggleBtn) return;
@@ -575,7 +575,7 @@
                         }
                     })
                     .catch(function () {
-                        // Server-side validation remains authoritative if availability check is unavailable.
+                        // Máy chủ vẫn kiểm tra dữ liệu khi gửi form nếu bước kiểm tra này bị lỗi.
                     });
             }, 400);
         }

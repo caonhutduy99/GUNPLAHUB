@@ -144,7 +144,7 @@
             </div>
         </div>
 
-        {{-- Cột tóm tắt hóa đơn & Thanh toán --}}
+        {{-- Tóm tắt giỏ hàng --}}
         <div class="col-lg-4">
             <div class="card shadow-sm border" style="border-radius: var(--gh-radius); position: sticky; top: 84px;">
                 <div class="card-body p-4">

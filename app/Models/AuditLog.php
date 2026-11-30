@@ -25,7 +25,7 @@ class AuditLog extends Model
         ];
     }
 
-    /** Nhật ký chỉ được ghi thêm, không được sửa hay xóa (UC-18, BR-31). */
+    /** Chỉ cho thêm nhật ký, chặn sửa và xóa qua model. */
     protected static function booted(): void
     {
         static::updating(fn () => false);
@@ -33,8 +33,7 @@ class AuditLog extends Model
     }
 
     /**
-     * Ghi một dòng nhật ký: Ai (user), Làm gì (action), Lúc nào (timestamp), Ở đâu (IP/thiết bị).
-     * Ví dụ: AuditLog::record('Thêm sản phẩm BAN-HG-UC-001');
+     * Ghi thao tác kèm tài khoản, thời gian, IP và trình duyệt.
      */
     public static function record(string $action): void
     {
