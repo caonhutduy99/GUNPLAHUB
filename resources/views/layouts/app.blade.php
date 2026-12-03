@@ -139,6 +139,9 @@
                 <a class="gh-side-link {{ request()->routeIs('admin.reports.inventory') ? 'active' : '' }}" href="{{ route('admin.reports.inventory') }}">
                     <x-icon name="box" />Tồn kho
                 </a>
+                <a class="gh-side-link {{ request()->routeIs('admin.inventory.*') ? 'active' : '' }}" href="{{ route('admin.inventory.history') }}">
+                    <x-icon name="receipt" />Lịch sử nhập xuất
+                </a>
 
                 <div class="gh-side-group">Hệ thống</div>
                 <a class="gh-side-link {{ request()->routeIs('admin.audit.*') ? 'active' : '' }}" href="{{ route('admin.audit.index') }}">

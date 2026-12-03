@@ -118,7 +118,10 @@
         <label for="stock_quantity" class="form-label">Số lượng tồn kho</label>
         <input type="number" id="stock_quantity" name="stock_quantity" min="0" step="1"
                value="{{ old('stock_quantity', $editing ? $product->stock_quantity : 0) }}"
-               class="form-control @error('stock_quantity') is-invalid @enderror" required>
+               class="form-control @error('stock_quantity') is-invalid @enderror" required @disabled($editing)>
+        @if($editing)
+            <div class="form-text">Tồn kho chỉ thay đổi ở chức năng Nhập kho hoặc Điều chỉnh tồn kho.</div>
+        @endif
         @error('stock_quantity')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror

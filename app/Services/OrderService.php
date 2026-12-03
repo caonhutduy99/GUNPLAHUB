@@ -6,6 +6,7 @@ use App\Exceptions\OrderException;
 use App\Models\AuditLog;
 use App\Models\CartItem;
 use App\Models\Invoice;
+use App\Models\InventoryHistory;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\Product;
@@ -170,10 +171,22 @@ class OrderService
                     'unit_price' => $product->price,
                 ]);
 
-                $newStock = $product->stock_quantity - $item->quantity;
+                $oldStock = (int) $product->stock_quantity;
+                $newStock = $oldStock - (int) $item->quantity;
                 $product->update([
                     'stock_quantity' => $newStock,
                     'status' => $newStock > 0 ? 'Còn hàng' : 'Hết hàng',
+                ]);
+
+                InventoryHistory::create([
+                    'product_sku' => $product->sku,
+                    'user_id' => $user->id,
+                    'type' => InventoryHistory::EXPORT,
+                    'old_stock' => $oldStock,
+                    'new_stock' => (int) $newStock,
+                    'quantity' => -((int) $item->quantity),
+                    'reference_id' => (string) $order->id,
+                    'note' => 'Xuất kho khi tạo đơn hàng',
                 ]);
             }
 
@@ -254,11 +267,84 @@ class OrderService
                 // Sản phẩm đã ngừng kinh doanh thì giữ nguyên trạng thái
                 'status' => $product->status === 'Ngừng kinh doanh' ? $product->status : 'Còn hàng',
             ]);
+
+            InventoryHistory::create([
+                'product_sku' => $product->sku,
+                'user_id' => $order->user_id,
+                'type' => InventoryHistory::IMPORT,
+                'old_stock' => (int) $product->stock_quantity - (int) $detail->quantity,
+                'new_stock' => (int) $product->stock_quantity,
+                'quantity' => (int) $detail->quantity,
+                'reference_id' => (string) $order->id,
+                'note' => 'Hoàn kho khi hủy hoặc hoàn đơn',
+            ]);
         }
 
         if ($returnVoucher && $order->voucher_code) {
             Voucher::whereKey($order->voucher_code)->where('used_count', '>', 0)->decrement('used_count');
         }
+    }
+
+    /**
+     * Xác nhận thanh toán online trong một transaction và bảo đảm webhook gọi lại
+     * nhiều lần cũng chỉ ghi nhận một lần.
+     */
+    public function completeOnlinePayment(Order $order, string $transactionCode): Payment
+    {
+        return DB::transaction(function () use ($order, $transactionCode) {
+            $lockedOrder = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $payment = Payment::where('order_id', $lockedOrder->id)->lockForUpdate()->firstOrFail();
+
+            if ($payment->status === Payment::SUCCESS) {
+                return $payment;
+            }
+
+            if (in_array($lockedOrder->status, [Order::CANCELLED, Order::CANCEL_PENDING], true)) {
+                throw new OrderException('Đơn hàng đã bị hủy hoặc đang chờ duyệt hủy.');
+            }
+
+            // Đơn hiện tại đã giữ kho ngay khi đặt hàng; nếu hệ thống cũ chưa có
+            // log xuất kho thì bổ sung log/trừ kho tại đây để tương thích dữ liệu.
+            $lockedOrder->load('details');
+            foreach ($lockedOrder->details as $detail) {
+                $alreadyExported = InventoryHistory::where('type', InventoryHistory::EXPORT)
+                    ->where('reference_id', (string) $lockedOrder->id)
+                    ->where('product_sku', $detail->product_sku)
+                    ->exists();
+
+                if ($alreadyExported) {
+                    continue;
+                }
+
+                $product = Product::whereKey($detail->product_sku)->lockForUpdate()->firstOrFail();
+                $oldStock = (int) $product->stock_quantity;
+                if ($oldStock < (int) $detail->quantity) {
+                    throw new OrderException("Sản phẩm “{$product->name}” không còn đủ tồn kho để thanh toán.");
+                }
+                $newStock = $oldStock - (int) $detail->quantity;
+                $product->update([
+                    'stock_quantity' => $newStock,
+                    'status' => $newStock > 0 ? 'Còn hàng' : 'Hết hàng',
+                ]);
+                InventoryHistory::create([
+                    'product_sku' => $product->sku,
+                    'user_id' => $lockedOrder->user_id,
+                    'type' => InventoryHistory::EXPORT,
+                    'old_stock' => $oldStock,
+                    'new_stock' => $newStock,
+                    'quantity' => -((int) $detail->quantity),
+                    'reference_id' => (string) $lockedOrder->id,
+                    'note' => 'Xuất kho khi xác nhận thanh toán',
+                ]);
+            }
+
+            $payment->update([
+                'status' => Payment::SUCCESS,
+                'transaction_code' => $transactionCode,
+            ]);
+
+            return $payment->fresh();
+        });
     }
 
     /** Khách gửi yêu cầu trả hàng/hoàn tiền cho đơn đã giao (chỉ khi hàng lỗi/hư hỏng). */

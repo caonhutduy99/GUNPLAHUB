@@ -72,10 +72,10 @@ class OrderController extends Controller
             return back()->with('error', 'Đơn hàng này không còn ở trạng thái chờ thanh toán.');
         }
 
-        $payment->update([
-            'status' => Payment::SUCCESS,
-            'transaction_code' => 'DEMO-'.str()->upper(str()->random(12)),
-        ]);
+        app(OrderService::class)->completeOnlinePayment(
+            $order,
+            'DEMO-'.str()->upper(str()->random(12))
+        );
 
         return redirect()->route('orders.show', $order)->with('success', 'Thanh toán sandbox thành công.');
     }

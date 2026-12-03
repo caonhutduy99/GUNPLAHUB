@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\InventoryHistory;
 use App\Models\PriceHistory;
 use App\Models\Product;
 use App\Models\ProductImage;
@@ -13,6 +14,7 @@ use App\Support\ValidationMessages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -87,20 +89,33 @@ class ProductController extends Controller
         $imagePaths = $this->saveImages($request);
         $data['image'] = $imagePaths[0] ?? null;
 
-        $product = Product::create($data);
-        $this->createProductImages($product, $imagePaths);
+        $product = DB::transaction(function () use ($data, $imagePaths, $priceNote) {
+            $product = Product::create($data);
+            $this->createProductImages($product, $imagePaths);
 
-        // Lưu lịch sử giá ban đầu
-        PriceHistory::create([
-            'product_sku' => $product->sku,
-            'user_id' => auth()->id(),
-            'old_cost_price' => null,
-            'cost_price' => $product->cost_price,
-            'old_price' => null,
-            'price' => $product->price,
-            'price_type' => $product->price_type ?? 'Giá bán lẻ',
-            'note' => $priceNote ?: 'Thiết lập giá ban đầu khi tạo sản phẩm',
-        ]);
+            PriceHistory::create([
+                'product_sku' => $product->sku,
+                'user_id' => auth()->id(),
+                'old_cost_price' => null,
+                'cost_price' => $product->cost_price,
+                'old_price' => null,
+                'price' => $product->price,
+                'price_type' => $product->price_type ?? 'Giá bán lẻ',
+                'note' => $priceNote ?: 'Thiết lập giá ban đầu khi tạo sản phẩm',
+            ]);
+
+            InventoryHistory::create([
+                'product_sku' => $product->sku,
+                'user_id' => auth()->id(),
+                'type' => InventoryHistory::INITIAL,
+                'old_stock' => 0,
+                'new_stock' => (int) $product->stock_quantity,
+                'quantity' => (int) $product->stock_quantity,
+                'note' => 'Tồn kho ban đầu khi thêm sản phẩm',
+            ]);
+
+            return $product;
+        });
 
         AuditLog::record("Thêm sản phẩm {$product->sku}: {$product->name} (Giá nhập: ".number_format($product->cost_price).'đ, Giá bán: '.number_format($product->price).'đ)');
 
@@ -134,7 +149,11 @@ class ProductController extends Controller
 
         $data['grade'] = $this->gradeFor($category);
         $data['is_featured'] = $request->boolean('is_featured');
-        $data['status'] = $this->syncStatus($data['status'], (int) $data['stock_quantity']);
+        unset($data['stock_quantity']);
+        $data['status'] = $product->stock_quantity > 0 ? 'Còn hàng' : 'Hết hàng';
+        if ($request->input('status') === 'Ngừng kinh doanh') {
+            $data['status'] = 'Ngừng kinh doanh';
+        }
 
         $imagePaths = $this->saveImages($request);
         if ($imagePaths !== []) {
@@ -144,7 +163,6 @@ class ProductController extends Controller
         $oldPrice = (float) $product->price;
         $oldCostPrice = (float) $product->cost_price;
         $oldPriceType = $product->price_type;
-        $oldStock = $product->stock_quantity;
 
         $newPrice = (float) $data['price'];
         $newCostPrice = (float) $data['cost_price'];
@@ -173,9 +191,6 @@ class ProductController extends Controller
         }
         if ($oldPrice !== $newPrice) {
             $note .= ' | giá bán '.number_format($oldPrice).' -> '.number_format($newPrice);
-        }
-        if ($oldStock !== $product->stock_quantity) {
-            $note .= " | tồn kho {$oldStock} -> {$product->stock_quantity}";
         }
         AuditLog::record("Sửa sản phẩm {$product->sku}{$note}");
 
@@ -247,7 +262,7 @@ class ProductController extends Controller
             'price' => ['required', 'numeric', 'min:1', 'gte:cost_price', 'max:99999999'],
             'price_type' => ['required', Rule::in(Product::PRICE_TYPES)],
             'price_note' => ['nullable', 'string', 'max:255'],
-            'stock_quantity' => ['required', 'integer', 'min:0', 'max:100000'],
+            'stock_quantity' => $product ? [] : ['required', 'integer', 'min:0', 'max:100000'],
             'scale' => [$requiredIfGunpla, Rule::in(Product::SCALES)],
             'series' => [$requiredIfGunpla, 'string', 'max:50'],
             'status' => ['required', Rule::in(Product::STATUSES)],

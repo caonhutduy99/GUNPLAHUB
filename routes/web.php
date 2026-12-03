@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReportController;
@@ -20,6 +21,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\WishlistController;
+use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Middleware\EnsureUserIsCustomer;
 use Illuminate\Support\Facades\Route;
 
@@ -88,6 +90,12 @@ Route::middleware(['auth', EnsureUserIsCustomer::class])->group(function () {
     Route::post('/thanh-toan/{order}/sandbox', [OrderController::class, 'simulatePayment'])->whereNumber('order')->name('payments.simulate');
 });
 
+// Webhook thanh toán: cổng sandbox gọi vào URL này, không yêu cầu đăng nhập.
+Route::post('/webhooks/payments/{provider}', [PaymentWebhookController::class, 'handle'])
+    ->whereIn('provider', ['vnpay', 'momo'])
+    ->middleware('throttle:60,1')
+    ->name('payments.webhook');
+
 // Khu vực quản trị (chỉ admin)
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
@@ -111,6 +119,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('reports/revenue/export', [ReportController::class, 'exportRevenue'])->name('reports.revenue.export');
     Route::get('reports/inventory', [ReportController::class, 'inventory'])->name('reports.inventory');
     Route::get('reports/inventory/export', [ReportController::class, 'exportInventory'])->name('reports.inventory.export');
+    Route::get('inventory/history', [InventoryController::class, 'history'])->name('inventory.history');
+    Route::post('inventory/import', [InventoryController::class, 'import'])->name('inventory.import');
+    Route::post('inventory/adjust', [InventoryController::class, 'adjust'])->name('inventory.adjust');
     Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit.index');
 
     Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
