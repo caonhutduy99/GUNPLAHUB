@@ -59,7 +59,7 @@ class InventoryController extends Controller
 
         return view('admin.inventory.history', [
             'histories' => $query->paginate(25)->withQueryString(),
-            'products' => Product::orderBy('sku')->get(['sku', 'name']),
+            'products' => Product::orderBy('sku')->get(['sku', 'name', 'stock_quantity']),
             'types' => [
                 InventoryHistory::INITIAL => 'Tồn kho ban đầu',
                 InventoryHistory::IMPORT => 'Nhập kho',
